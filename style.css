@@ -762,3 +762,22 @@ html.js[data-motion="on"].motion-intro .hero h1 b {
 @keyframes portrait-arrival { from { translate: 0 24px; } }
 @keyframes rise { from { translate: 0 16px; opacity: .92; } }
 @keyframes pop { from { scale: 0; } }
+
+/* Entradas na rolagem usam translate, independente do transform de hover. */
+html.js[data-motion="on"] [data-enter="rise"].is-in {
+    animation: rise var(--dur-2) var(--ease-out)
+        calc(mod(var(--i, 0), var(--row-items, 1)) * var(--stagger)) backwards;
+}
+
+html.js[data-motion="on"] .section-heading h2.is-in span {
+    animation: pop 400ms var(--ease-pop) 120ms backwards;
+}
+
+@media (min-width: 768px) {
+    :is(.project-grid, .experience-grid) { --row-items: 2; }
+}
+
+@media (min-width: 1050px) {
+    .project-grid { --row-items: 4; }
+    .experience-grid { --row-items: 3; }
+}

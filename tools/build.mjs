@@ -10,9 +10,9 @@ function escape(value) {
     return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
         .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 }
-function card(project) {
+function card(project, index) {
     const { featured, category, year, title, tags, description, links } = project;
-    return `                <article class="card project-card${featured ? ' project-feature' : ''}"${project.gallery ? ' id="catAssistCarousel"' : ''} data-reveal>
+    return `                <article class="card project-card${featured ? ' project-feature' : ''}"${project.gallery ? ' id="catAssistCarousel"' : ''} data-enter="rise" style="--i:${featured ? index : index - 2}">
                     <div class="project-cover${project.illustration ? ' illustration' : ''}">
                         <img src="img/${escape(project.cover)}" width="${project.width}" height="${project.height}" alt="${escape(project.alt)}" loading="lazy">
                     </div>

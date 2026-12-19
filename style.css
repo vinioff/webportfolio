@@ -814,3 +814,17 @@ html.js[data-motion="on"] .skill-card li:focus-visible .skill-logo { transform: 
     .skill-card li:hover { border-color: var(--accent); }
     html.js[data-motion="on"] .skill-card li:hover .skill-logo { transform: scale(1.12); }
 }
+
+html.js[data-motion="on"] .timeline.is-in::after {
+    animation: draw-line 900ms var(--ease-out) backwards;
+}
+
+html.js[data-motion="on"] .timeline-item.is-in::before {
+    animation: pop 400ms var(--ease-pop) calc(var(--i) * var(--stagger)) backwards;
+}
+
+html.js[data-motion="on"] [data-enter="certificate"].is-in {
+    animation: rise var(--dur-2) var(--ease-out) calc(var(--i) * 50ms) backwards;
+}
+
+@keyframes draw-line { from { scale: 1 0; } }

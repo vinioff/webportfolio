@@ -28,11 +28,11 @@ function card(project, index) {
                     </div>
                 </article>`;
 }
-function certification({ issuer, title, details, href }) {
+function certification({ issuer, title, details, href }, index) {
     const logo = Object.hasOwn(logos, issuer) && existsSync(new URL(`../${logos[issuer].src}`, import.meta.url))
         ? `<img class="credential-logo" data-logo="${escape(issuer)}" alt="">`
         : '';
-    return `                        <li>
+    return `                        <li data-enter="certificate" style="--i:${index}">
                             <a href="${escape(href)}" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer">
                                 ${logo}
                                 <span class="credential-label"><strong>${escape(title)}</strong><small>${escape(issuer)} · ${escape(details)}</small></span>

@@ -561,12 +561,13 @@ body:not(.menu-ready) .site-header { position: static; }
 .timeline-item .timeline-date { color: var(--accent-text); font-size: .8rem; font-weight: 650; }
 .timeline-item .period { margin-top: .45rem; }
 
+.credentials { --credential-logo-width: 48px; }
 .credentials ul { margin-top: .5rem; list-style: none; }
 .credentials li + li { border-top: 1px solid var(--border); }
 
 .credentials a {
     display: grid;
-    grid-template-columns: var(--institution-logo-width) minmax(0, 1fr) auto;
+    grid-template-columns: var(--credential-logo-width) minmax(0, 1fr) auto;
     align-items: center;
     gap: .65rem;
     min-height: 44px;
@@ -577,7 +578,13 @@ body:not(.menu-ready) .site-header { position: static; }
 
 .credentials a:hover { color: var(--accent-text); }
 .credentials small { display: block; color: var(--muted); }
+.credential-logo { width: 100%; height: auto; }
+.credential-label { grid-column: 2; }
 .credentials a > span:last-child { color: var(--accent-text); }
+
+@media (min-width: 768px) {
+    .credentials { --credential-logo-width: 56px; }
+}
 
 .contact-layout {
     display: grid;
@@ -591,17 +598,14 @@ body:not(.menu-ready) .site-header { position: static; }
 .contact-links { list-style: none; }
 .contact-links li + li { border-top: 1px solid var(--border); }
 .contact-links a {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: flex;
     align-items: center;
-    gap: .65rem;
     min-height: 44px;
     padding-block: .45rem;
     overflow-wrap: anywhere;
 }
 
 .contact-links a:hover { color: var(--accent-text); }
-.contact-links span { color: var(--accent-text); }
 .contact-photo {
     width: min(100%, 17rem);
     aspect-ratio: 4 / 4.3;
@@ -758,13 +762,6 @@ body:not(.menu-ready) .site-header { position: static; }
     flex: none;
     object-fit: contain;
 }
-
-.credential-topic {
-    width: 26px;
-    height: 26px;
-    justify-self: center;
-}
-
 
 html.motion-disabled { scroll-behavior: auto; }
 .motion-disabled *, .motion-disabled *::before, .motion-disabled *::after {

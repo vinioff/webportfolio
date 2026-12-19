@@ -5,6 +5,7 @@ import { logos } from '../src/data/logos.ts';
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const { projects } = JSON.parse(read('./projects.json'));
 const gallery = read('./cat-gallery.html').trim();
+const certifications = JSON.parse(read('./certifications.json'));
 function escape(value) {
     return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
         .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -27,6 +28,18 @@ function card(project) {
                     </div>
                 </article>`;
 }
+function certification({ issuer, title, details, href }) {
+    const logo = Object.hasOwn(logos, issuer) && existsSync(new URL(`../${logos[issuer].src}`, import.meta.url))
+        ? `<img class="credential-logo" data-logo="${escape(issuer)}" alt="">`
+        : '';
+    return `                        <li>
+                            <a href="${escape(href)}" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer">
+                                ${logo}
+                                <span class="credential-label"><strong>${escape(title)}</strong><small>${escape(issuer)} · ${escape(details)}</small></span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </li>`;
+}
 function renderLogo(tag, label) {
     const key = label.replaceAll('&amp;', '&').replaceAll('&quot;', '"');
     let logo = logos[key];
@@ -46,5 +59,7 @@ function renderLogo(tag, label) {
 
 const html = read('../index.html').replace(/<!-- projects:start -->[^]*?<!-- projects:end -->/,
     () => ['<!-- projects:start -->', ...projects.map(card), '<!-- projects:end -->'].join('\n'))
+    .replace(/<!-- certifications:start -->[^]*?<!-- certifications:end -->/,
+        () => ['<!-- certifications:start -->', ...certifications.map(certification), '<!-- certifications:end -->'].join('\n'))
     .replace(/<img\b[^>]* data-logo="([^"]+)"[^>]*>/g, renderLogo);
 writeFileSync(new URL('../index.html', import.meta.url), html);

@@ -41,3 +41,11 @@ Lighthouse 13.9.1 em Chromium local. Os resultados de LCP variam entre execuçõ
 | CSS | 4.805 B | 4.949 B |
 
 Os tamanhos gzip usam `gzip -n -9` nos arquivos locais. A carga inicial do Lighthouse inclui fontes, imagens e, no estado anterior, os scripts do Clarity.
+
+## Ajuste final de Certificações
+
+- Cada registro tem `issuer`. O build usa os arquivos existentes de AWS Academy em dois certificados e de SENAI nos outros sete. Os cinco SVGs temáticos dispensados foram removidos.
+- Mantive 56 px no desktop após inspecionar o print e 48 px no celular. A altura segue a proporção original e os títulos mantêm o mesmo eixo em cada coluna.
+- GitHub aparecia vermelho e com ícone em repouso. As quatro linhas de Contato passaram a usar texto neutro e os mesmos links, com o vermelho no hover.
+- Build, lint e Playwright passaram, sem 404 de imagem nem rolagem horizontal. Lighthouse mobile 98/100/100/100 e desktop 100/100/100/100. JS gzip ficou em 1.135 B e CSS gzip passou de 4.949 para 4.962 B.
+- Todos os emissores têm logo e o ajuste foi concluído. Para trocar um arquivo, edite o emissor em `src/data/logos.ts` e rode o build.

@@ -23,10 +23,12 @@
     --button-radius: 8px;
     --chip-radius: 6px;
     --ease: cubic-bezier(.2, .75, .25, 1);
-    --motion-quick: 240ms;
-    --motion-enter: 420ms;
-    --motion-draw: 550ms;
-    --motion-step: 60ms;
+    --ease-out: cubic-bezier(.2,.7,.2,1);
+    --ease-pop: cubic-bezier(.34,1.56,.64,1);
+    --dur-1: 200ms;
+    --dur-2: 450ms;
+    --dur-3: 800ms;
+    --stagger: 60ms;
     font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
     scroll-behavior: smooth;
     scrollbar-color: var(--border) var(--bg);
@@ -634,44 +636,6 @@ body:not(.menu-ready) .site-header { position: static; }
     box-shadow: 0 .45rem 1.2rem var(--shadow);
 }
 
-.motion-ready .hero h1 > span {
-    animation: settle var(--motion-enter) var(--ease) both;
-}
-
-.motion-ready .hero h1 > span + span { animation-delay: var(--motion-step); }
-
-.motion-ready .revealing {
-    animation: reveal var(--motion-enter) var(--ease) both;
-}
-
-.motion-ready .skill-card.revealing { animation-name: settle; }
-
-.motion-ready .skill-card.revealing .skill-logo {
-    animation: logo-enter var(--motion-quick) var(--ease) both;
-}
-
-.motion-ready .skill-card.revealing li:nth-child(even) .skill-logo { animation-delay: var(--motion-step); }
-
-.motion-ready .timeline.revealing { animation: none; }
-.motion-ready .timeline.revealing::after {
-    animation: draw var(--motion-draw) var(--ease) both;
-}
-
-@keyframes settle { from { transform: translateY(12px); } }
-@keyframes reveal { from { opacity: .84; transform: translateY(18px); } }
-@keyframes logo-enter { from { opacity: .72; transform: translateY(7px); } }
-@keyframes draw { from { transform: scaleY(0); } }
-
-@media (hover: hover) and (pointer: fine) {
-    .motion-ready .project-card, .motion-ready .skill-logo {
-        transition: transform var(--motion-quick) var(--ease);
-    }
-
-    .project-card:hover, .project-card:focus-within { border-color: var(--accent); }
-    .motion-ready .project-card:hover { transform: translateY(-4px); }
-    .motion-ready .skill-card li:hover .skill-logo { transform: translateY(-2px) scale(1.14); }
-}
-
 @media (min-width: 768px) {
     :root { --header-height: 4.5rem; }
     body:not(.menu-ready) .site-header { position: sticky; }
@@ -703,14 +667,6 @@ body:not(.menu-ready) .site-header { position: static; }
     .project-card { grid-column: span 1; }
     .project-feature { grid-column: span 2; }
     .experience-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-@media (prefers-reduced-motion: reduce), (prefers-reduced-data: reduce) {
-    :root { scroll-behavior: auto; }
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-    }
 }
 
 @media (forced-colors: active) {
@@ -763,10 +719,20 @@ body:not(.menu-ready) .site-header { position: static; }
     object-fit: contain;
 }
 
-html.motion-disabled { scroll-behavior: auto; }
-.motion-disabled *, .motion-disabled *::before, .motion-disabled *::after {
+html:not(.js[data-motion="on"]) { scroll-behavior: auto; }
+html:not(.js[data-motion="on"]) *, html:not(.js[data-motion="on"]) *::before,
+html:not(.js[data-motion="on"]) *::after {
     animation: none !important;
     transition: none !important;
+}
+
+.motion-toggle {
+    min-height: 44px;
+    padding: .45rem .65rem;
+    border: 1px solid var(--border);
+    border-radius: var(--button-radius);
+    color: var(--text);
+    background: var(--surface);
 }
 
 :where(a, button, summary) { scroll-margin-block-start: calc(var(--header-height) + 1rem); }

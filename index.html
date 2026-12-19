@@ -15,7 +15,19 @@
     <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAACXBIWXMAAAsTAAALEwEAmpwYAAADzUlEQVR4nO2Zd0gWcRzGH7VhexvtMhvQHjQIGlTSppLKaCANoyENo0WL9jAqqayopE0lLVpSUVZIw0iobGJSSdqWbE9+8LxwxH3vvbv33tf3Dz9wIPc833Hv6/3u970XKKQQn3IFwF83Rz6Ang7WVLnyTdRNsZL0mYmE6jjl4IWoXGZqZlpJuopBmwW9IoDvAH4CCHHgIioD+MFD/a3HFva0wkriFgx6A6Co4DlNz0R4ziQ333ARALn0NLOa/B4Dewv6SOrqfvKUq8w1QtD7UM+wk3w+g/cIeinenH8A1IV9agH4DeAzgNKCZy97mWenQCibzGfTehxkgVmwz2zmOCDoJQF8oifMbpHrTDBU0AdQv2O3AIB05ugv6MOop3pQA1OZ5JigFwPwlp4mNvI3Zux7AMUFz3F6YuABIVxiv3PJ1WM7Cy2xkX8pY7cJenkA3wD8AlAVHnKexcYKejfqTwEEWMz9mLFdBX0c9WQ4wBgmuyDogQBe0tPOQt72jMkGECR4LtITBQcoC+ALl8gagmcdC663kHcDY+IEvRr/pb4CKAeHOMqi0wS9LfVXBp/u/99iNmPaCJ7p1JPgIEOY9IaB5xE93U3k60HvEwPPTXoi4CDBAD4ycQPBs5j6DhP5dtKrYvSoz4dxHoAScJjdLL5A0MOo5/HCJdTz4gO9jQTPQuqJ8AK9mPyBgec2PQMNPIPoSTPw3KcnHF5AbaVzWKCl4JlJ/ZBBnsP0xAp6K+qvWdMrbGKR1YJe3c2SWUazlNcUcqxhjXh4kU4s8pxLqB6X6Rmlo42mdkmIDQCQRU9HB/vWLZTJQp0FzwTqZ3S0s9SihdjO1LNsbHcss5LFEgS9gmae1270qvCcmssrCbEJzL0cPqA5i73jNl6Pk/SoWdzFZJ47IcSodwNv6GkKH3GXBfsK+nDqahZ3cY3nIoWYftTV0usz5rHoPjfjqWuer60Zm6W5fD9zzoUPqWNinnc1NofNmb3wevAxqSb/VdI1c7k6p0ekE3O5XWJM3Lyued7s4jAFBYB2npeW062aCzFarh2by+2SzCbHC3oXzYVID9Bo6udQgESxCTVb6xHIV6opBlsaR+dyb87zRrjbZPqUJH6iM2zExjL2CPyACDZzy0ZsGmMHww8I1szzDS3EaUdjx+dyuySyqUUWYlwvK3bBjwhnUw8txGQwxskfVD0mSDPPtzbhb0NvrjfncrvEs7m1Jrxx9G6EH9JR81JaeviB2gt6O8APCdDM82prItHVl3O5XZab/NFfHcvgx4RqbnqjI6cgBqhCCoF1/gErf1+7KwH2bgAAAABJRU5ErkJggg==">
     <title>Vinicius Vieira | Desenvolvedor Full-Stack &amp; BI</title>
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+        const motionRoot = document.documentElement;
+        let savedMotion;
+        try { savedMotion = localStorage.getItem('motion'); } catch {}
+        const naturalMotion = !(matchMedia('(prefers-reduced-motion: reduce)').matches
+            || matchMedia('(prefers-reduced-data: reduce)').matches || navigator.connection?.saveData);
+        motionRoot.dataset.motion = savedMotion === 'on' || savedMotion === 'off'
+            ? savedMotion : naturalMotion ? 'on' : 'off';
+        motionRoot.classList.add('js');
+        if (motionRoot.dataset.motion === 'on') motionRoot.classList.add('motion-intro');
+    </script>
     <link rel="stylesheet" href="style.css">
+    <script src="src/motion.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -439,6 +451,7 @@
         <div class="shell footer-inner">
             <p>© 2026 Vinicius Vieira</p>
             <div class="footer-links">
+                <button class="motion-toggle" type="button" aria-label="Animações" aria-pressed="false" hidden>Animações: desligadas</button>
                 <a href="https://www.linkedin.com/in/vinicius-vieira-da-costa/" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer">LinkedIn</a>
                 <a href="https://github.com/vinioff" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer"><span class="social-label"><img class="skill-logo" data-logo="GitHub" alt="" src="src/assets/logos/github.svg" width="24" height="24" loading="lazy">GitHub</span></a>
                 <a href="mailto:viniciusvieiradacosta33@gmail.com">E-mail</a>

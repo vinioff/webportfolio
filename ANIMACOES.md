@@ -1,5 +1,13 @@
 # Animações
 
+## Diagnóstico antes da alteração
+
+Base: commit `4acfd16`. Os efeitos existiam em `style.css:637–672`: quatro `@keyframes`, transições de hover e a classe `.revealing`. O IntersectionObserver em `script.js:77–92` aplicava essa classe e deixava de observar cada alvo.
+
+- **Preferências**. Em `script.js:60–73` e `style.css:708–714`, movimento reduzido ou economia de dados desativavam os efeitos, sem ajuste no site. No Playwright, `reduce` disparou zero eventos. `no-preference` disparou `settle`, `reveal` e `draw` na carga e na rolagem até Formação. Isso confirma o bloqueio nessas condições sem presumir qual opção estava ativa no navegador do usuário.
+- **Classes e compatibilidade**. O Playwright observou `.motion-ready` e `.revealing`. O código usava IntersectionObserver, sem `animation-timeline: view()`. As entradas também estavam fora da consulta de hover.
+- **Visibilidade**. As entradas começavam com opacidade entre .72 e 1. A foto era estática e as linhas do nome deslocavam 12 px. Os estados eram distintos, mas breves e sutis. A imagem do retrato foi identificada como o LCP em 1440 px, por isso ela deve permanecer opaca durante o novo efeito.
+
 Todos os efeitos usam implementações próprias. A vitrine Não Codei descreve os efeitos e demonstra seu uso. A página consultada não indica licença de reutilização para os trechos. O projeto usa as demonstrações como referência visual, com CSS e JavaScript escritos para o portfólio.
 
 | Efeito | Onde | Gatilho | Duração | Easing | Código | Origem e licença |

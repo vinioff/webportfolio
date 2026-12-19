@@ -1,5 +1,7 @@
 // Render project data at build time so every card also works without JavaScript.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { logos } from '../src/data/logos.ts';
+
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const { projects } = JSON.parse(read('./projects.json'));
 const gallery = read('./cat-gallery.html').trim();
@@ -25,6 +27,24 @@ function card(project) {
                     </div>
                 </article>`;
 }
+function renderLogo(tag, label) {
+    const key = label.replaceAll('&amp;', '&').replaceAll('&quot;', '"');
+    let logo = logos[key];
+    if (!logo) throw new Error(`Logo sem configuração: ${key}`);
+    if (logo.preferred && existsSync(new URL(`../${logo.preferred.src}`, import.meta.url))) {
+        const png = readFileSync(new URL(`../${logo.preferred.src}`, import.meta.url));
+        if (png.toString('hex', 0, 8) !== '89504e470d0a1a0a' || png.toString('ascii', 12, 16) !== 'IHDR') {
+            throw new Error(`PNG inválido: ${logo.preferred.src}`);
+        }
+        logo = { src: logo.preferred.src, width: png.readUInt32BE(16), height: png.readUInt32BE(20) };
+    }
+    const { src, width, height } = logo;
+    if (!existsSync(new URL(`../${src}`, import.meta.url))) throw new Error(`Logo ausente: ${src}`);
+    const attributes = tag.slice(0, -1).replace(/ (?:src|width|height|loading)="[^"]*"/g, '');
+    return `${attributes} src="${escape(src)}" width="${width}" height="${height}" loading="lazy">`;
+}
+
 const html = read('../index.html').replace(/<!-- projects:start -->[^]*?<!-- projects:end -->/,
-    () => ['<!-- projects:start -->', ...projects.map(card), '<!-- projects:end -->'].join('\n'));
+    () => ['<!-- projects:start -->', ...projects.map(card), '<!-- projects:end -->'].join('\n'))
+    .replace(/<img\b[^>]* data-logo="([^"]+)"[^>]*>/g, renderLogo);
 writeFileSync(new URL('../index.html', import.meta.url), html);

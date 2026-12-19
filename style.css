@@ -712,13 +712,12 @@ body:not(.menu-ready) .site-header { position: static; }
 
 .skill-grid { grid-auto-rows: 1fr; }
 .skill-card li { display: inline-flex; align-items: center; gap: .45rem; font-size: .875rem; }
-.skill-card svg {
-    /* Set --skill-icon-color to var(--brand) here to enable brand colors. */
-    --skill-icon-color: var(--muted);
-    color: var(--skill-icon-color);
+.skill-logo {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
     flex: none;
 }
-.skill-card li:hover svg { color: var(--accent-text); }
 
 .project-content > p, .tags li, .period, .timeline-date, .credentials small { line-height: 1.5; }
 .credentials small { font-size: .8125rem; }

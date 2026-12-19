@@ -56,7 +56,7 @@ ul, ol { margin: 0; padding: 0; }
 h1, h2, h3, h4 { line-height: 1.15; overflow-wrap: anywhere; }
 h3 { font-size: clamp(1.15rem, 2vw, 1.5rem); letter-spacing: -.025em; }
 
-:where(a, button, summary):focus-visible {
+:where(a, button, summary, .skill-card li[tabindex]):focus-visible {
     outline: 2px solid var(--accent-text);
     outline-offset: 4px;
 }
@@ -736,7 +736,7 @@ html:not(.js[data-motion="on"]) *::after {
     background: var(--surface);
 }
 
-:where(a, button, summary) { scroll-margin-block-start: calc(var(--header-height) + 1rem); }
+:where(a, button, summary, .skill-card li[tabindex]) { scroll-margin-block-start: calc(var(--header-height) + 1rem); }
 
 
 .social-label {
@@ -799,4 +799,18 @@ html.js[data-motion="on"] .project-card:focus-within .project-links a > span { t
     html.js[data-motion="on"] .project-card:hover { transform: translateY(-4px); }
     html.js[data-motion="on"] .project-card:hover .project-cover img { transform: scale(1.04); }
     html.js[data-motion="on"] .project-card:hover .project-links a > span { transform: translateX(3px); }
+}
+
+
+html.js[data-motion="on"] .skill-card [data-enter="chip"].is-in {
+    animation: rise var(--dur-1) var(--ease-out) calc(min(var(--i), 12) * 25ms) backwards;
+}
+
+.skill-card li:focus-visible { border-color: var(--accent-text); }
+html.js[data-motion="on"] .skill-logo { transition: transform var(--dur-1) var(--ease-out); }
+html.js[data-motion="on"] .skill-card li:focus-visible .skill-logo { transform: scale(1.12); }
+
+@media (hover: hover) {
+    .skill-card li:hover { border-color: var(--accent); }
+    html.js[data-motion="on"] .skill-card li:hover .skill-logo { transform: scale(1.12); }
 }

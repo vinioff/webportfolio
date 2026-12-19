@@ -36,7 +36,7 @@ export const logos = {
         "height": 24
     },
     "Java": {
-        "src": "src/assets/logos/openjdk.svg",
+        "src": "src/assets/logos/java.svg",
         "width": 24,
         "height": 24
     },
@@ -169,7 +169,7 @@ export const logos = {
         }
     },
     "IA (ChatGPT, Claude, LangChain)": {
-        "src": "src/assets/logos/openai.svg",
+        "src": "src/assets/logos/claude.svg",
         "width": 24,
         "height": 24
     },
@@ -199,9 +199,9 @@ export const logos = {
         "height": 113
     },
     "SESI": {
-        "src": "img/icon2.png",
-        "width": 320,
-        "height": 320
+        "src": "src/assets/logos/sesi-recortado.png",
+        "width": 288,
+        "height": 93
     },
     "AWS Academy": {
         "src": "img/aws.png",

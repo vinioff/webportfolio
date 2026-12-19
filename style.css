@@ -566,7 +566,7 @@ body:not(.menu-ready) .site-header { position: static; }
 
 .credentials a {
     display: grid;
-    grid-template-columns: 28px minmax(0, 1fr) auto;
+    grid-template-columns: var(--institution-logo-width) minmax(0, 1fr) auto;
     align-items: center;
     gap: .65rem;
     min-height: 44px;
@@ -744,6 +744,8 @@ body:not(.menu-ready) .site-header { position: static; }
 }
 
 
+.education-layout { --institution-logo-width: clamp(62px, 10vw, 76px); }
+
 .institution {
     display: flex;
     align-items: center;
@@ -751,16 +753,16 @@ body:not(.menu-ready) .site-header { position: static; }
 }
 
 .institution-logo {
-    width: 28px;
-    height: 28px;
+    width: var(--institution-logo-width);
+    height: 30px;
     flex: none;
     object-fit: contain;
 }
 
-.institution-plate {
-    padding: 2px;
-    border-radius: 6px;
-    background: var(--text);
+.credential-topic {
+    width: 26px;
+    height: 26px;
+    justify-self: center;
 }
 
 
@@ -771,3 +773,10 @@ html.motion-disabled { scroll-behavior: auto; }
 }
 
 :where(a, button, summary) { scroll-margin-block-start: calc(var(--header-height) + 1rem); }
+
+
+.social-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+}

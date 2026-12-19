@@ -743,3 +743,22 @@ html:not(.js[data-motion="on"]) *::after {
     align-items: center;
     gap: .45rem;
 }
+
+/* Hero. The LCP portrait stays fully opaque, including during the delay. */
+html.js[data-motion="on"].motion-intro .portrait {
+    animation: portrait-arrival var(--dur-3) var(--ease-out) 150ms backwards;
+}
+
+html.js[data-motion="on"].motion-intro :is(.eyebrow, .hero-lead, .hero-actions) {
+    animation: rise var(--dur-2) var(--ease-out) calc(var(--i) * var(--stagger)) backwards;
+}
+
+.hero h1 b, .section-heading h2 span { display: inline-block; }
+
+html.js[data-motion="on"].motion-intro .hero h1 b {
+    animation: pop 400ms var(--ease-pop) 300ms backwards;
+}
+
+@keyframes portrait-arrival { from { translate: 0 24px; } }
+@keyframes rise { from { translate: 0 16px; opacity: .92; } }
+@keyframes pop { from { scale: 0; } }

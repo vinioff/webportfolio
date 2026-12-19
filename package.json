@@ -1,0 +1,10 @@
+{
+    "name": "webportfolio",
+    "private": true,
+    "engines": { "node": ">=22.18.0" },
+    "scripts": {
+        "build": "node tools/build.mjs",
+        "lint": "node --check script.js && node --check src/data/logos.ts && node --check tools/build.mjs",
+        "preview": "python3 -m http.server 4173 --bind 127.0.0.1"
+    }
+}

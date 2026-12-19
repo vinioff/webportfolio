@@ -23,6 +23,10 @@
     --button-radius: 8px;
     --chip-radius: 6px;
     --ease: cubic-bezier(.2, .75, .25, 1);
+    --motion-quick: 240ms;
+    --motion-enter: 420ms;
+    --motion-draw: 550ms;
+    --motion-step: 60ms;
     font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
     scroll-behavior: smooth;
     scrollbar-color: var(--border) var(--bg);
@@ -388,10 +392,6 @@ body:not(.menu-ready) .site-header { position: static; }
     grid-template-columns: minmax(0, 1fr);
 }
 
-.project-card, .experience-card {
-    transition: transform .3s var(--ease), border-color .3s ease, box-shadow .3s ease;
-}
-
 .project-card { display: flex; flex-direction: column; }
 
 .project-cover {
@@ -405,7 +405,6 @@ body:not(.menu-ready) .site-header { position: static; }
     border-bottom: 1px solid var(--border);
 }
 
-.project-cover img { transition: scale .35s var(--ease); }
 .project-cover > img:only-child { width: 100%; height: 100%; object-fit: cover; }
 .project-cover > img:only-child { object-position: top; }
 .project-cover.illustration { padding: .85rem; background: var(--text); }
@@ -526,7 +525,6 @@ body:not(.menu-ready) .site-header { position: static; }
     display: grid;
     gap: 1.2rem;
     list-style: none;
-    --timeline-progress: 100%;
 }
 
 .timeline::before, .timeline::after {
@@ -541,8 +539,7 @@ body:not(.menu-ready) .site-header { position: static; }
 
 .timeline::after {
     background: var(--accent-text);
-    clip-path: inset(0 0 calc(100% - var(--timeline-progress)) 0);
-    transition: clip-path .45s var(--ease);
+    transform-origin: top;
 }
 
 .timeline-item { position: relative; z-index: 1; padding-inline-start: 1.65rem; }
@@ -633,21 +630,43 @@ body:not(.menu-ready) .site-header { position: static; }
     box-shadow: 0 .45rem 1.2rem var(--shadow);
 }
 
-.revealing { animation: reveal .55s var(--ease) both; }
-
-@keyframes reveal {
-    from { opacity: .35; translate: 0 .85rem; }
-    to { opacity: 1; translate: 0 0; }
+.motion-ready .hero h1 > span {
+    animation: settle var(--motion-enter) var(--ease) both;
 }
 
+.motion-ready .hero h1 > span + span { animation-delay: var(--motion-step); }
+
+.motion-ready .revealing {
+    animation: reveal var(--motion-enter) var(--ease) both;
+}
+
+.motion-ready .skill-card.revealing { animation-name: settle; }
+
+.motion-ready .skill-card.revealing .skill-logo {
+    animation: logo-enter var(--motion-quick) var(--ease) both;
+}
+
+.skill-card li:nth-child(3n + 2) .skill-logo { animation-delay: var(--motion-step); }
+.skill-card li:nth-child(3n) .skill-logo { animation-delay: calc(2 * var(--motion-step)); }
+
+.motion-ready .timeline.revealing { animation: none; }
+.motion-ready .timeline.revealing::after {
+    animation: draw var(--motion-draw) var(--ease) both;
+}
+
+@keyframes settle { from { transform: translateY(12px); } }
+@keyframes reveal { from { opacity: .84; transform: translateY(18px); } }
+@keyframes logo-enter { from { opacity: .72; transform: translateY(7px); } }
+@keyframes draw { from { transform: scaleY(0); } }
+
 @media (hover: hover) and (pointer: fine) {
-    .project-card:hover, .experience-card:hover {
-        transform: translateY(-4px);
-        border-color: var(--border);
-        box-shadow: 0 .85rem 2rem var(--shadow);
+    .motion-ready .project-card, .motion-ready .skill-logo {
+        transition: transform var(--motion-quick) var(--ease);
     }
 
-    .project-card:hover .project-cover img { scale: 1.05; }
+    .project-card:hover, .project-card:focus-within { border-color: var(--accent); }
+    .motion-ready .project-card:hover { transform: translateY(-4px); }
+    .motion-ready .skill-card li:hover .skill-logo { transform: translateY(-2px) scale(1.14); }
 }
 
 @media (min-width: 768px) {
@@ -683,7 +702,7 @@ body:not(.menu-ready) .site-header { position: static; }
     .experience-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (prefers-reduced-data: reduce) {
     :root { scroll-behavior: auto; }
     *, *::before, *::after {
         animation: none !important;
@@ -744,3 +763,12 @@ body:not(.menu-ready) .site-header { position: static; }
     border-radius: 6px;
     background: var(--text);
 }
+
+
+html.motion-disabled { scroll-behavior: auto; }
+.motion-disabled *, .motion-disabled *::before, .motion-disabled *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+:where(a, button, summary) { scroll-margin-block-start: calc(var(--header-height) + 1rem); }

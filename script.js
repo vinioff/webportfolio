@@ -57,41 +57,42 @@ function updateBackToTop() {
 window.addEventListener('scroll', updateBackToTop, { passive: true });
 updateBackToTop();
 
-const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const root = document.documentElement;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const reducedData = window.matchMedia('(prefers-reduced-data: reduce)');
+const connection = navigator.connection;
+let observer;
 
-if (!motion.matches && 'IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
+function updateMotionPreference() {
+    const disabled = reducedMotion.matches || reducedData.matches || connection?.saveData === true;
+    root.classList.toggle('motion-disabled', disabled);
+    if (disabled) {
+        root.classList.remove('motion-ready');
+        observer?.disconnect();
+        observer = undefined;
+        return;
+    }
+    if (observer || !('IntersectionObserver' in window)) return;
+
+    root.classList.add('motion-ready');
+    observer = new IntersectionObserver((entries, revealObserver) => {
         for (const entry of entries) {
             if (!entry.isIntersecting) continue;
-            entry.target.classList.add('revealing');
-            observer.unobserve(entry.target);
-            entry.target.addEventListener('animationend', () => {
-                entry.target.classList.remove('revealing');
-            }, { once: true });
+            const target = entry.target;
+            revealObserver.unobserve(target);
+            target.dataset.revealed = '';
+            target.classList.add('revealing');
+            window.setTimeout(() => target.classList.remove('revealing'), 550);
         }
-    }, { threshold: .06 });
+    }, { threshold: .08 });
 
-    document.querySelectorAll('[data-reveal]').forEach(target => revealObserver.observe(target));
-
-    const timeline = document.querySelector('.timeline');
-    const items = [...timeline.querySelectorAll('.timeline-item')];
-    timeline.style.setProperty('--timeline-progress', '0%');
-
-    const timelineObserver = new IntersectionObserver((entries, observer) => {
-        for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            entry.target.dataset.visited = '';
-            observer.unobserve(entry.target);
-        }
-
-        const lastVisited = items.filter(item => 'visited' in item.dataset).pop();
-        if (!lastVisited) return;
-
-        const progress = lastVisited === items[items.length - 1]
-            ? 100
-            : (lastVisited.offsetTop + 12) / timeline.offsetHeight * 100;
-        timeline.style.setProperty('--timeline-progress', `${progress}%`);
-    }, { threshold: .3 });
-
-    items.forEach(item => timelineObserver.observe(item));
+    document.querySelectorAll('.section-heading, .project-card, .skill-card, .timeline')
+        .forEach(target => {
+            if (!('revealed' in target.dataset)) observer.observe(target);
+        });
 }
+
+reducedMotion.addEventListener('change', updateMotionPreference);
+reducedData.addEventListener('change', updateMotionPreference);
+connection?.addEventListener('change', updateMotionPreference);
+updateMotionPreference();

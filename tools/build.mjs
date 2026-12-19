@@ -16,7 +16,7 @@ function card(project) {
                         <img src="img/${escape(project.cover)}" width="${project.width}" height="${project.height}" alt="${escape(project.alt)}" loading="lazy">
                     </div>
                     <div class="project-content">
-                        <p class="project-type">${escape(category)} <span>${escape(year)}</span></p>
+                        <p class="project-type">${escape(category)}${year ? ` <span>${escape(year)}</span>` : ''}</p>
                         <h3>${escape(title)}</h3>
                         <p>${escape(description)}</p>
                         <ul class="tags" aria-label="Tecnologias e práticas">${tags.map(tag => `<li>${escape(tag)}</li>`).join('')}</ul>

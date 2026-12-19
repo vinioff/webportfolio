@@ -1,0 +1,159 @@
+{
+  "projects": [
+    {
+      "title": "CAT-Assist",
+      "featured": true,
+      "category": "Web & mobile",
+      "year": "2024",
+      "description": "O CAT 166 do SESI dependia de atendimento manual. Criei uma plataforma web e mobile com a assistente Luna para oferecer atendimento automatizado 24h.",
+      "tags": [
+        "React",
+        "React Native",
+        "Node.js",
+        "Firebase",
+        "Google API"
+      ],
+      "cover": "chat.webp",
+      "alt": "Atendimento da Luna na versão web do CAT-Assist",
+      "width": 731,
+      "height": 527,
+      "illustration": false,
+      "links": [
+        {
+          "label": "Ver projeto",
+          "href": "https://github.com/vinioff/CAT-Assist-Web.git",
+          "name": "Ver projeto CAT-Assist Web no GitHub"
+        },
+        {
+          "label": "Repositório mobile",
+          "href": "https://github.com/vinioff/CAT-Assist-Mobile.git",
+          "name": "Ver repositório mobile do CAT-Assist"
+        }
+      ],
+      "gallery": true
+    },
+    {
+      "title": "Faculdade SENAI São Caetano do Sul",
+      "featured": true,
+      "category": "Site institucional",
+      "year": "TODO: confirmar",
+      "role": "TODO: confirmar",
+      "description": "Para quem quer conhecer a faculdade, o site reúne informações sobre a pós-graduação e apresenta os laboratórios e espaços do campus em um tour virtual de 360°.",
+      "tags": [
+        "WordPress",
+        "Elementor"
+      ],
+      "cover": "senai-site.webp",
+      "alt": "Página inicial da Faculdade SENAI São Caetano do Sul com acesso à pós-graduação e ao tour virtual.",
+      "width": 1440,
+      "height": 900,
+      "links": [
+        {
+          "label": "Ver projeto",
+          "name": "Ver projeto Faculdade SENAI São Caetano do Sul",
+          "href": "https://faculdade.sn123.com.br/"
+        }
+      ]
+    },
+    {
+      "title": "GBL Elétrica",
+      "featured": false,
+      "category": "Site institucional",
+      "year": "2026",
+      "description": "A empresa precisava apresentar seus serviços de manutenção e instalações elétricas online. Entreguei o site do design à hospedagem, com banco de dados, backups e adequação à LGPD.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Microsoft Clarity"
+      ],
+      "cover": "gbl-site.webp",
+      "alt": "Página inicial da GBL Elétrica com serviços de instalações e manutenção.",
+      "width": 1440,
+      "height": 900,
+      "illustration": false,
+      "links": [
+        {
+          "label": "Ver projeto",
+          "href": "https://gbl-app.com.br/",
+          "name": "Ver projeto GBL Elétrica"
+        }
+      ]
+    },
+    {
+      "title": "Febox Vidros",
+      "featured": false,
+      "category": "Site institucional",
+      "year": "2026",
+      "description": "Para divulgar os serviços da vidraçaria e facilitar pedidos de orçamento, criei um site com galeria filtrável, SEO e formulário integrado ao WhatsApp.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "SEO",
+        "LGPD"
+      ],
+      "cover": "febox-site.webp",
+      "alt": "Página inicial da Febox com sacada envidraçada e opções de orçamento.",
+      "width": 1440,
+      "height": 900,
+      "illustration": false,
+      "links": [
+        {
+          "label": "Ver projeto",
+          "href": "https://feboxsvidro.com.br/",
+          "name": "Ver projeto Febox Vidros"
+        }
+      ]
+    },
+    {
+      "title": "SharksSports",
+      "featured": false,
+      "category": "E-commerce acadêmico",
+      "year": "2023",
+      "description": "Para demonstrar o fluxo de uma loja virtual, criei um e-commerce fitness que simula a compra de suplementos e equipamentos com catálogo dinâmico e carrinho.",
+      "tags": [
+        "PHP",
+        "MySQL",
+        "JavaScript"
+      ],
+      "cover": "shark.webp",
+      "alt": "Logotipo da loja SharksSports",
+      "width": 500,
+      "height": 500,
+      "illustration": true,
+      "links": [
+        {
+          "label": "Ver projeto",
+          "href": "https://github.com/vinioff/sharksports",
+          "name": "Ver projeto SharksSports no GitHub"
+        }
+      ]
+    },
+    {
+      "title": "Cotações",
+      "featured": false,
+      "category": "Automação de dados",
+      "year": "2024",
+      "description": "Automatizei a coleta de câmbio e Bitcoin via API. A planilha mantém o histórico, atualiza as cotações com um clique e pode alimentar análises no Power BI.",
+      "tags": [
+        "Python",
+        "Pandas",
+        "Excel/VBA",
+        "Power BI"
+      ],
+      "cover": "dinheiro.webp",
+      "alt": "Ilustração de cédulas para o projeto Cotações",
+      "width": 980,
+      "height": 980,
+      "illustration": true,
+      "links": [
+        {
+          "label": "Ver projeto",
+          "href": "https://github.com/vinioff/BI---Cota-o",
+          "name": "Ver projeto Cotações no GitHub"
+        }
+      ]
+    }
+  ]
+}

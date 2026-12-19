@@ -19,7 +19,7 @@ function card(project) {
                         <p>${escape(description)}</p>
                         <ul class="tags" aria-label="Tecnologias e práticas">${tags.map(tag => `<li>${escape(tag)}</li>`).join('')}</ul>
                         <div class="project-links">
-                            ${links.map(link => `<a href="${escape(link.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(link.name)} (abre em nova aba)">${escape(link.label)} <span aria-hidden="true">↗</span></a>`).join('\n                            ')}
+                            ${links.map(link => `<a href="${escape(link.href)}" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="${escape(link.name)}">${escape(link.label)} <span aria-hidden="true">↗</span></a>`).join('\n                            ')}
                         </div>
                         ${project.gallery ? gallery : ''}
                     </div>

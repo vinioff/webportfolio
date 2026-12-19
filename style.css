@@ -112,7 +112,7 @@ body:not(.menu-ready) .site-header { position: static; }
     line-height: 1;
 }
 
-.brand-mark span { color: var(--white); }
+.brand-mark::before { content: "V."; }
 
 .site-nav { display: flex; flex-wrap: wrap; gap: 0 .85rem; }
 
@@ -245,7 +245,7 @@ body:not(.menu-ready) .site-header { position: static; }
     gap: .55rem;
     margin-bottom: 1rem;
     color: var(--accent-text);
-    font-size: clamp(.68rem, 1.45vw, .84rem);
+    font-size: clamp(.75rem, 1.45vw, .84rem);
     font-weight: 750;
     letter-spacing: .105em;
     text-transform: uppercase;
@@ -408,6 +408,7 @@ body:not(.menu-ready) .site-header { position: static; }
 .project-card { display: flex; flex-direction: column; }
 
 .project-cover {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     position: relative;
     display: grid;
     place-items: center;
@@ -437,7 +438,7 @@ body:not(.menu-ready) .site-header { position: static; }
     flex-wrap: wrap;
     gap: 0 .55rem;
     color: var(--accent-text);
-    font-size: .75rem;
+    font-size: .8125rem;
     font-weight: 700;
 }
 
@@ -459,7 +460,7 @@ body:not(.menu-ready) .site-header { position: static; }
     border-radius: .45rem;
     background: var(--surface);
     color: var(--text);
-    font-size: .75rem;
+    font-size: .8125rem;
     line-height: 1.35;
 }
 
@@ -718,3 +719,22 @@ body:not(.menu-ready) .site-header { position: static; }
     flex: none;
 }
 .skill-card li:hover svg { color: var(--accent-text); }
+
+.project-content > p, .tags li, .period, .timeline-date, .credentials small { line-height: 1.5; }
+.credentials small { font-size: .8125rem; }
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+@media (min-width: 1050px) {
+    .education-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: stretch; }
+    .credentials ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; }
+    .credentials li { border-bottom: 1px solid var(--border); }
+    .credentials li + li { border-top: 0; }
+    .timeline { align-content: space-between; }
+}

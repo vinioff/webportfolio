@@ -646,8 +646,7 @@ body:not(.menu-ready) .site-header { position: static; }
     animation: logo-enter var(--motion-quick) var(--ease) both;
 }
 
-.skill-card li:nth-child(3n + 2) .skill-logo { animation-delay: var(--motion-step); }
-.skill-card li:nth-child(3n) .skill-logo { animation-delay: calc(2 * var(--motion-step)); }
+.motion-ready .skill-card.revealing li:nth-child(even) .skill-logo { animation-delay: var(--motion-step); }
 
 .motion-ready .timeline.revealing { animation: none; }
 .motion-ready .timeline.revealing::after {

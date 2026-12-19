@@ -464,6 +464,7 @@ body:not(.menu-ready) .site-header { position: static; }
     align-items: center;
     gap: .45rem;
     min-height: 44px;
+    padding-block: .45rem;
     color: var(--accent-text);
     font-size: .9rem;
     font-weight: 650;
@@ -623,7 +624,7 @@ body:not(.menu-ready) .site-header { position: static; }
 .site-footer { border-top: 1px solid var(--border); }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; padding-block: .85rem; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
-.footer-links a { display: inline-flex; gap: .45rem; align-items: center; min-height: 44px; }
+.footer-links a { display: inline-flex; gap: .45rem; align-items: center; min-height: 44px; padding-block: .45rem; }
 
 .back-to-top {
     position: fixed;
@@ -780,4 +781,22 @@ html.js[data-motion="on"] .section-heading h2.is-in span {
 @media (min-width: 1050px) {
     .project-grid { --row-items: 4; }
     .experience-grid { --row-items: 3; }
+}
+
+
+.project-card:focus-within { border-color: var(--accent); }
+
+html.js[data-motion="on"] :is(.project-card, .project-cover img, .project-links a > span) {
+    transition: transform 250ms var(--ease-out);
+}
+
+html.js[data-motion="on"] .project-card:focus-within { transform: translateY(-4px); }
+html.js[data-motion="on"] .project-card:focus-within .project-cover img { transform: scale(1.04); }
+html.js[data-motion="on"] .project-card:focus-within .project-links a > span { transform: translateX(3px); }
+
+@media (hover: hover) {
+    .project-card:hover { border-color: var(--accent); }
+    html.js[data-motion="on"] .project-card:hover { transform: translateY(-4px); }
+    html.js[data-motion="on"] .project-card:hover .project-cover img { transform: scale(1.04); }
+    html.js[data-motion="on"] .project-card:hover .project-links a > span { transform: translateX(3px); }
 }

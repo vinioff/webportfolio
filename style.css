@@ -828,3 +828,15 @@ html.js[data-motion="on"] [data-enter="certificate"].is-in {
 }
 
 @keyframes draw-line { from { scale: 1 0; } }
+
+.motion-count {
+    display: inline-grid;
+    font-variant-numeric: tabular-nums;
+}
+
+.motion-count::before {
+    content: attr(data-count) "%";
+    visibility: hidden;
+}
+
+.motion-count > span, .motion-count::before { grid-area: 1 / 1; }

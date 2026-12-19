@@ -1,966 +1,400 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-
 <head>
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100e16">
+    <meta name="description" content="Portfólio de Vinicius Vieira, Desenvolvedor Full-Stack &amp; BI. Projetos de desenvolvimento web e mobile, automação e análise de dados.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Vinicius Vieira | Desenvolvedor Full-Stack &amp; BI">
+    <meta property="og:description" content="Projetos de desenvolvimento web e mobile, automação e análise de dados.">
+    <meta property="og:image" content="https://vinioff.github.io/webportfolio/img/portrait.webp">
+    <meta property="og:url" content="https://vinioff.github.io/webportfolio/">
+    <link rel="canonical" href="https://vinioff.github.io/webportfolio/">
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAACXBIWXMAAAsTAAALEwEAmpwYAAADzUlEQVR4nO2Zd0gWcRzGH7VhexvtMhvQHjQIGlTSppLKaCANoyENo0WL9jAqqayopE0lLVpSUVZIw0iobGJSSdqWbE9+8LxwxH3vvbv33tf3Dz9wIPc833Hv6/3u970XKKQQn3IFwF83Rz6Ang7WVLnyTdRNsZL0mYmE6jjl4IWoXGZqZlpJuopBmwW9IoDvAH4CCHHgIioD+MFD/a3HFva0wkriFgx6A6Co4DlNz0R4ziQ333ARALn0NLOa/B4Dewv6SOrqfvKUq8w1QtD7UM+wk3w+g/cIeinenH8A1IV9agH4DeAzgNKCZy97mWenQCibzGfTehxkgVmwz2zmOCDoJQF8oifMbpHrTDBU0AdQv2O3AIB05ugv6MOop3pQA1OZ5JigFwPwlp4mNvI3Zux7AMUFz3F6YuABIVxiv3PJ1WM7Cy2xkX8pY7cJenkA3wD8AlAVHnKexcYKejfqTwEEWMz9mLFdBX0c9WQ4wBgmuyDogQBe0tPOQt72jMkGECR4LtITBQcoC+ALl8gagmcdC663kHcDY+IEvRr/pb4CKAeHOMqi0wS9LfVXBp/u/99iNmPaCJ7p1JPgIEOY9IaB5xE93U3k60HvEwPPTXoi4CDBAD4ycQPBs5j6DhP5dtKrYvSoz4dxHoAScJjdLL5A0MOo5/HCJdTz4gO9jQTPQuqJ8AK9mPyBgec2PQMNPIPoSTPw3KcnHF5AbaVzWKCl4JlJ/ZBBnsP0xAp6K+qvWdMrbGKR1YJe3c2SWUazlNcUcqxhjXh4kU4s8pxLqB6X6Rmlo42mdkmIDQCQRU9HB/vWLZTJQp0FzwTqZ3S0s9SihdjO1LNsbHcss5LFEgS9gmae1270qvCcmssrCbEJzL0cPqA5i73jNl6Pk/SoWdzFZJ47IcSodwNv6GkKH3GXBfsK+nDqahZ3cY3nIoWYftTV0usz5rHoPjfjqWuer60Zm6W5fD9zzoUPqWNinnc1NofNmb3wevAxqSb/VdI1c7k6p0ekE3O5XWJM3Lyued7s4jAFBYB2npeW062aCzFarh2by+2SzCbHC3oXzYVID9Bo6udQgESxCTVb6xHIV6opBlsaR+dyb87zRrjbZPqUJH6iM2zExjL2CPyACDZzy0ZsGmMHww8I1szzDS3EaUdjx+dyuySyqUUWYlwvK3bBjwhnUw8txGQwxskfVD0mSDPPtzbhb0NvrjfncrvEs7m1Jrxx9G6EH9JR81JaeviB2gt6O8APCdDM82prItHVl3O5XZab/NFfHcvgx4RqbnqjI6cgBqhCCoF1/gErf1+7KwH2bgAAAABJRU5ErkJggg==">
+    <title>Vinicius Vieira | Desenvolvedor Full-Stack &amp; BI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <script>
+        (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "we9kdufa2l");
-</script>
-
-
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Portfolio de Vinicius Vieira, Desenvolvedor Full-Stack & BI com foco em soluções práticas e análise de dados.">
-    <title>Vinicius Vieira - Portfolio</title>
-    <link rel="icon" type="image/x-icon" alt="v"
-        href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAACXBIWXMAAAsTAAALEwEAmpwYAAADzUlEQVR4nO2Zd0gWcRzGH7VhexvtMhvQHjQIGlTSppLKaCANoyENo0WL9jAqqayopE0lLVpSUVZIw0iobGJSSdqWbE9+8LxwxH3vvbv33tf3Dz9wIPc833Hv6/3u970XKKQQn3IFwF83Rz6Ang7WVLnyTdRNsZL0mYmE6jjl4IWoXGZqZlpJuopBmwW9IoDvAH4CCHHgIioD+MFD/a3HFva0wkriFgx6A6Co4DlNz0R4ziQ333ARALn0NLOa/B4Dewv6SOrqfvKUq8w1QtD7UM+wk3w+g/cIeinenH8A1IV9agH4DeAzgNKCZy97mWenQCibzGfTehxkgVmwz2zmOCDoJQF8oifMbpHrTDBU0AdQv2O3AIB05ugv6MOop3pQA1OZ5JigFwPwlp4mNvI3Zux7AMUFz3F6YuABIVxiv3PJ1WM7Cy2xkX8pY7cJenkA3wD8AlAVHnKexcYKejfqTwEEWMz9mLFdBX0c9WQ4wBgmuyDogQBe0tPOQt72jMkGECR4LtITBQcoC+ALl8gagmcdC663kHcDY+IEvRr/pb4CKAeHOMqi0wS9LfVXBp/u/99iNmPaCJ7p1JPgIEOY9IaB5xE93U3k60HvEwPPTXoi4CDBAD4ycQPBs5j6DhP5dtKrYvSoz4dxHoAScJjdLL5A0MOo5/HCJdTz4gO9jQTPQuqJ8AK9mPyBgec2PQMNPIPoSTPw3KcnHF5AbaVzWKCl4JlJ/ZBBnsP0xAp6K+qvWdMrbGKR1YJe3c2SWUazlNcUcqxhjXh4kU4s8pxLqB6X6Rmlo42mdkmIDQCQRU9HB/vWLZTJQp0FzwTqZ3S0s9SihdjO1LNsbHcss5LFEgS9gmae1270qvCcmssrCbEJzL0cPqA5i73jNl6Pk/SoWdzFZJ47IcSodwNv6GkKH3GXBfsK+nDqahZ3cY3nIoWYftTV0usz5rHoPjfjqWuer60Zm6W5fD9zzoUPqWNinnc1NofNmb3wevAxqSb/VdI1c7k6p0ekE3O5XWJM3Lyued7s4jAFBYB2npeW062aCzFarh2by+2SzCbHC3oXzYVID9Bo6udQgESxCTVb6xHIV6opBlsaR+dyb87zRrjbZPqUJH6iM2zExjL2CPyACDZzy0ZsGmMHww8I1szzDS3EaUdjx+dyuySyqUUWYlwvK3bBjwhnUw8txGQwxskfVD0mSDPPtzbhb0NvrjfncrvEs7m1Jrxx9G6EH9JR81JaeviB2gt6O8APCdDM82prItHVl3O5XZab/NFfHcvgx4RqbnqjI6cgBqhCCoF1/gErf1+7KwH2bgAAAABJRU5ErkJggg==">
-
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous"></script>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
-    <style>
-        /* Custom scrollbar styling */
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #1a1a1a;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #ff0000;
-            border-radius: 5px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #cc0000;
-        }
-
-        ::-moz-scrollbar {
-            width: 10px;
-        }
-
-        ::-moz-scrollbar-track {
-            background: #1a1a1a;
-        }
-
-        ::-moz-scrollbar-thumb {
-            background: #ff0000;
-            border-radius: 5px;
-        }
-
-        ::-moz-scrollbar-thumb:hover {
-            background: #cc0000;
-        }
-
-        /* Ensure no horizontal overflow */
-        html,
-        body {
-            overflow-x: hidden;
-            max-width: 100%;
-        }
-
-        .container {
-            width: 100%;
-            padding: 0 15px;
-            box-sizing: border-box;
-        }
-
-        #projects .carousel-inner,
-        #projects .carousel-item {
-            width: 100% !important;
-            overflow: hidden;
-        }
-
-        #projects .grid {
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1rem;
-            width: 100%;
-        }
-
-        @media (max-width: 768px) {
-            .md\\:grid-cols-2 {
-                grid-template-columns: 1fr !important;
-            }
-
-            .md\\:w-1/2 {
-                width: 100% !important;
-            }
-
-            .flex-col-md\\:flex-row {
-                flex-direction: column !important;
-            }
-        }
-
-        .back-to-top {
-            display: none;
-        }
-    </style>
+    </script>
 </head>
-
-<body class="bg-black text-white font-sans">
-    <!-- Cabeçalho -->
-    <header class="bg-black shadow-sm sticky top-0 z-50 border-b border-red-900">
-        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
-            <h1 class="text-2xl font-bold gradient-text">Vinicius Vieira</h1>
-            <nav id="desktopNav" class="hidden md:flex space-x-8">
-                <a href="#about" class="hover:text-red-400 transition">Sobre</a>
-                <a href="#experience" class="hover:text-red-400 transition">Experiência</a>
-                <a href="#skills" class="hover:text-red-400 transition">Habilidades</a>
-                <a href="#projects" class="hover:text-red-400 transition">Projetos</a>
-                <a href="#education" class="hover:text-red-400 transition">Formação</a>
-                <a href="#contact" class="hover:text-red-400 transition">Contato</a>
+<body>
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="#top" aria-label="Vinicius Vieira, início">
+                <span class="brand-mark" aria-hidden="true">V<span>.</span></span>
+                Vinicius Vieira
+            </a>
+            <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+                <a href="#about">Sobre</a>
+                <a href="#projects">Projetos</a>
+                <a href="#experience">Experiência</a>
+                <a href="#skills">Habilidades</a>
+                <a href="#education">Formação</a>
+                <a class="nav-contact" href="#contact">Contato <span aria-hidden="true">↗</span></a>
             </nav>
-            <button id="menuBtn" class="md:hidden" aria-label="Abrir menu">
-                <i data-feather="menu"></i>
+            <button class="icon-button menu-button" type="button" aria-label="Abrir menu"
+                aria-expanded="false" aria-controls="mobile-menu" hidden>
+                <span class="hamburger" aria-hidden="true"></span>
             </button>
-        </div>
-        <!-- Menu Mobile -->
-        <div id="mobileMenu" class="hidden md:hidden bg-black border-t border-red-900 px-4 pb-4">
-            <a href="#about" class="block py-2 hover:text-red-400 transition">Sobre</a>
-            <a href="#experience" class="block py-2 hover:text-red-400 transition">Experiência</a>
-            <a href="#skills" class="block py-2 hover:text-red-400 transition">Habilidades</a>
-            <a href="#projects" class="block py-2 hover:text-red-400 transition">Projetos</a>
-            <a href="#education" class="block py-2 hover:text-red-400 transition">Formação</a>
-            <a href="#contact" class="block py-2 hover:text-red-400 transition">Contato</a>
         </div>
     </header>
 
-    <!-- Seção Hero -->
-    <section class="py-20 bg-gradient-to-r from-black to-gray-800">
-        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
-            <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
-                <h1 class="text-4xl md:text-5xl font-bold mb-4 text-red-600">Vinicius Vieira da Costa</h1>
-                <h2 class="text-2xl md:text-3xl font-semibold mb-6 gradient-text">Desenvolvedor Full-Stack & BI</h2>
-                <p class="text-lg mb-8 text-gray-400">Soluções práticas e experiência em ambientes corporativos com foco
-                    em desenvolvimento e Business Intelligence.</p>
-                <div class="flex space-x-4">
-                    <a href="#contact" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg transition"
-                        aria-label="Ir para seção de contato">Contato</a>
-                    <a href="#projects" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg transition"
-                        aria-label="Ir para seção de projetos">Projetos</a>
-                </div>
-            </div>
-            <div class="md:w-1/2 flex justify-center" data-aos="fade-left">
-                <div class="relative">
-                    <div class="w-64 h-64 md:w-80 md:h-80 bg-gray-800 rounded-full overflow-hidden shadow-xl">
-                        <img src="img/lindo.jpg" alt="Vinicius Vieira" class="w-full h-full object-cover"
-                            loading="lazy">
-                    </div>
-                    <div class="absolute -bottom-5 -right-5 bg-white p-4 rounded-lg shadow-md">
-                        <div class="flex items-center">
-                            <div class="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
-                            <span class="text-sm font-medium text-black">Disponível</span>
-                        </div>
-                    </div>
-                </div>
+    <dialog class="drawer" id="mobile-menu" aria-labelledby="menu-title">
+        <div class="drawer-panel">
+            <div class="drawer-header">
+                <h2 id="menu-title">Menu</h2>
+                <button class="icon-button drawer-close" type="button" aria-label="Fechar menu" autofocus>
+                    <span aria-hidden="true">×</span>
+                </button>
             </div>
         </div>
-    </section>
+    </dialog>
 
-    <!-- Seção Sobre -->
-    <section id="about" class="py-16 bg-black border-t border-b border-red-900">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-12 text-center text-red-600" data-aos="fade-up">Sobre Mim</h2>
-            <div class="max-w-4xl mx-auto">
-                <div class="bg-gray-800 p-8 rounded-xl shadow-sm text-white" data-aos="fade-up">
-                    <p class="mb-6 text-lg">
-                        Sou Desenvolvedor Full-Stack com 2 anos e meio de experiência conduzindo projetos acadêmicos em
-                        plataformas web e mobile, usando metodologias ágeis como Scrum.
-                    </p>
-                    <p class="mb-6 text-lg">
-                        Desenvolvi competência técnica em React Native, Node.js, Firebase, MySQL, PHP, Java,
-                        Python, além de habilidades em criação de dashboards no Power BI.
-                    </p>
-                    <p class="text-lg">
-                        Atualmente busco transicionar ou expandir minha atuação para a área de Business Intelligence
-                        (BI), com foco em exploração de dados, geração de insights e suporte estratégico à tomada de
-                        decisão.
-                    </p>
+    <main id="main" tabindex="-1">
+        <section class="hero" id="top" aria-labelledby="hero-title" tabindex="-1">
+            <div class="shell hero-layout">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Desenvolvedor Full-Stack &amp; BI</p>
+                    <h1 id="hero-title">Vinicius <span>Vieira</span></h1>
+                    <p class="hero-lead">Transformo dados em decisões<br class="wide-break"> e sites em performance.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#projects">Ver projetos <span aria-hidden="true">↘</span></a>
+                        <a class="button button-secondary" href="#contact">Falar comigo <span aria-hidden="true">↗</span></a>
+                    </div>
                 </div>
+                <figure class="portrait">
+                    <div class="portrait-frame">
+                        <img src="img/portrait.webp" width="768" height="1024"
+                            alt="Retrato de Vinicius Vieira da Costa" fetchpriority="high">
+                    </div>
+                    <figcaption class="portrait-status"><span aria-hidden="true"></span> Disponível</figcaption>
+                </figure>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Seção Experiências -->
-    <section id="experience" class="py-16 bg-black border-t border-b border-red-900">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-12 text-center text-red-600" data-aos="fade-up">Experiências</h2>
-
-            <div class="max-w-4xl mx-auto space-y-8">
-
-                <!-- RVInfo — atual -->
-                <div class="experience-card exp-card-rvinfo bg-gray-800 rounded-xl p-6 md:p-8 shadow-xl border-l-4"
-                    data-aos="fade-up">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="exp-logo-wrap bg-white">
-                            <img src="img/rvinfo-logo.jpg" alt="RVInfo Logo">
+        <section class="section shell" id="projects" aria-labelledby="projects-title" tabindex="-1">
+            <div class="section-heading" data-reveal>
+                <h2 id="projects-title">Projetos em destaque<span>.</span></h2>
+                <p>De atendimento digital a automação de dados. Veja o que cada projeto resolveu.</p>
+            </div>
+            <div class="project-grid">
+                <article class="card project-card project-feature" id="catAssistCarousel" data-reveal>
+                    <div class="project-cover cat-cover">
+                        <img class="cat-web" src="img/chat.png" width="731" height="527"
+                            alt="Atendimento da Luna na versão web do CAT-Assist" loading="lazy">
+                        <img class="cat-mobile" src="img/chat_mobile_luna.png" width="240" height="543"
+                            alt="Tela da Luna no aplicativo CAT-Assist" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <p class="project-type">Web &amp; mobile <span>2024</span></p>
+                        <h3>CAT-Assist</h3>
+                        <p>O CAT 166 do SESI dependia de atendimento manual. Criei uma plataforma web e mobile com a assistente Luna para oferecer atendimento automatizado 24h.</p>
+                        <ul class="tags" aria-label="Tecnologias">
+                            <li>React</li><li>React Native</li><li>Node.js</li><li>Firebase</li><li>Google API</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/vinioff/CAT-Assist-Web.git" target="_blank" rel="noopener noreferrer"
+                                aria-label="Ver projeto CAT-Assist Web no GitHub">Ver projeto <span aria-hidden="true">↗</span></a>
+                            <a href="https://github.com/vinioff/CAT-Assist-Mobile.git" target="_blank" rel="noopener noreferrer"
+                                aria-label="Ver repositório mobile do CAT-Assist">Repositório mobile <span aria-hidden="true">↗</span></a>
                         </div>
-                        <div class="exp-text">
-                            <h3 class="text-lg font-bold text-white leading-tight">Desenvolvedor Web</h3>
-                            <p class="gradient-text font-semibold text-sm">RVInfo</p>
-                            <span class="inline-block mt-1 bg-red-600 text-white text-xs px-3 py-1 rounded-full">Abril
-                                2026 – Presente · Atual</span>
+                        <details class="project-gallery">
+                            <summary>Ver telas web e mobile</summary>
+                            <h4>Versão web</h4>
+                            <div class="gallery-grid gallery-web">
+                                <a href="img/cadastro.png" target="_blank" rel="noopener noreferrer"><img src="img/cadastro.png" width="763" height="541" alt="Cadastro na versão web" loading="lazy"></a>
+                                <a href="img/sobrenos.png" target="_blank" rel="noopener noreferrer"><img src="img/sobrenos.png" width="726" height="573" alt="Página Sobre Nós do CAT-Assist" loading="lazy"></a>
+                                <a href="img/chat.png" target="_blank" rel="noopener noreferrer"><img src="img/chat.png" width="731" height="527" alt="Conversa com a Luna na versão web" loading="lazy"></a>
+                            </div>
+                            <h4>Versão mobile</h4>
+                            <div class="gallery-grid">
+                                <a href="img/login_mobile.png" target="_blank" rel="noopener noreferrer"><img src="img/login_mobile.png" width="243" height="530" alt="Login no aplicativo" loading="lazy"></a>
+                                <a href="img/cadastro_mobile.png" target="_blank" rel="noopener noreferrer"><img src="img/cadastro_mobile.png" width="242" height="547" alt="Cadastro no aplicativo" loading="lazy"></a>
+                                <a href="img/chat_mobile_luna.png" target="_blank" rel="noopener noreferrer"><img src="img/chat_mobile_luna.png" width="240" height="543" alt="Conversa com a Luna no aplicativo" loading="lazy"></a>
+                            </div>
+                            <a class="gallery-animation" href="img/Luna.gif" target="_blank" rel="noopener noreferrer">Ver animação da Luna <span aria-hidden="true">↗</span></a>
+                        </details>
+                    </div>
+                </article>
+
+                <article class="card project-card project-feature" data-reveal>
+                    <div class="project-cover gbl-cover">
+                        <img src="img/gbl.jpg" width="1366" height="620" alt="Página inicial da GBL Elétrica" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <p class="project-type">Site institucional <span>2026</span></p>
+                        <h3>GBL Elétrica</h3>
+                        <p>A empresa precisava apresentar seus serviços de manutenção e instalações elétricas online. Entreguei o site do design à hospedagem, com banco de dados, backups e adequação à LGPD.</p>
+                        <ul class="tags" aria-label="Tecnologias">
+                            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Microsoft Clarity</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://gbl-app.com.br/" target="_blank" rel="noopener noreferrer"
+                                aria-label="Ver projeto GBL Elétrica">Ver projeto <span aria-hidden="true">↗</span></a>
                         </div>
                     </div>
-                    <ul class="text-gray-300 text-sm space-y-2 mb-5 list-disc list-inside">
-                        <li>Responsável pelo ciclo completo do website institucional: design, desenvolvimento, hospedagem e manutenção.</li>
-                        <li>Configuração e administração de banco de dados, incluindo rotinas de backup.</li>
-                        <li>Refatoração contínua do código, com foco em performance e manutenibilidade.</li>
-                        <li>Análise de conformidade com a LGPD nas políticas de privacidade do site.</li>
-                        <li>Monitoramento de métricas de tráfego e comportamento dos usuários para orientar melhorias.</li>
-                        <li>Aplicação de boas práticas de SEO, acessibilidade e UX.</li>
+                </article>
+
+                <article class="card project-card" data-reveal>
+                    <div class="project-cover febox-cover">
+                        <img src="img/febox.webp" width="760" height="1013" alt="Sacada com fechamento de vidro da Febox" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <p class="project-type">Site institucional <span>2026</span></p>
+                        <h3>Febox Vidros</h3>
+                        <p>Para divulgar os serviços da vidraçaria e facilitar pedidos de orçamento, criei um site com galeria filtrável, SEO e formulário integrado ao WhatsApp.</p>
+                        <ul class="tags" aria-label="Tecnologias e práticas">
+                            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>SEO</li><li>LGPD</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://feboxsvidro.com.br/" target="_blank" rel="noopener noreferrer"
+                                aria-label="Ver projeto Febox Vidros">Ver projeto <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card project-card" data-reveal>
+                    <div class="project-cover shark-cover">
+                        <img src="img/shark.jpeg" width="500" height="500" alt="Logotipo da loja SharksSports" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <p class="project-type">E-commerce acadêmico <span>2023</span></p>
+                        <h3>SharksSports</h3>
+                        <p>Para demonstrar o fluxo de uma loja virtual, criei um e-commerce fitness que simula a compra de suplementos e equipamentos com catálogo dinâmico e carrinho.</p>
+                        <ul class="tags" aria-label="Tecnologias"><li>PHP</li><li>MySQL</li><li>JavaScript</li></ul>
+                        <div class="project-links">
+                            <a href="https://github.com/vinioff/sharksports" target="_blank" rel="noopener noreferrer"
+                                aria-label="Ver projeto SharksSports no GitHub">Ver projeto <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card project-card" data-reveal>
+                    <div class="project-cover rates-cover">
+                        <img src="img/dinheiro.jpg" width="980" height="980" alt="Ilustração de cédulas para o projeto Cotações" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <p class="project-type">Automação de dados <span>2024</span></p>
+                        <h3>Cotações</h3>
+                        <p>Automatizei a coleta de câmbio e Bitcoin via API. A planilha mantém o histórico, atualiza as cotações com um clique e pode alimentar análises no Power BI.</p>
+                        <ul class="tags" aria-label="Tecnologias"><li>Python</li><li>Pandas</li><li>Excel/VBA</li><li>Power BI</li></ul>
+                        <div class="project-links">
+                            <a href="https://github.com/vinioff/BI---Cota-o" target="_blank" rel="noopener noreferrer"
+                                aria-label="Ver projeto Cotações no GitHub">Ver projeto <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section-band" id="about" aria-labelledby="about-title" tabindex="-1">
+            <div class="shell about-layout" data-reveal>
+                <div class="section-heading"><h2 id="about-title">Sobre mim<span>.</span></h2></div>
+                <div class="about-copy">
+                    <p>Sou Vinicius Vieira da Costa. Desenvolvo sites e aplicações mobile, automatizo tarefas e crio dashboards para apoiar decisões.</p>
+                    <p>Minha experiência inclui projetos acadêmicos com Scrum, desenvolvimento web de ponta a ponta e Business Intelligence, da preparação dos dados à análise de indicadores.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section shell" id="experience" aria-labelledby="experience-title" tabindex="-1">
+            <div class="section-heading" data-reveal><h2 id="experience-title">Experiência<span>.</span></h2></div>
+            <div class="experience-grid">
+                <article class="card experience-card" data-reveal>
+                    <header class="experience-header">
+                        <img src="img/rvinfo-logo.jpg" width="48" height="48" alt="" loading="lazy">
+                        <div><p class="organization">RVInfo</p><h3>Desenvolvedor Web</h3></div>
+                    </header>
+                    <p class="period period-current">Abril de 2026 – atual</p>
+                    <ul class="experience-points">
+                        <li>Cuido do design, desenvolvimento, hospedagem e manutenção do site institucional.</li>
+                        <li>Administro o banco de dados e as rotinas de backup.</li>
+                        <li>Uso métricas de tráfego para melhorar performance, SEO e acessibilidade, com atenção à LGPD.</li>
                     </ul>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">HTML5</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">CSS3</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">JavaScript</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">MySQL</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">Responsive Design</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">SEO</span>
-                    </div>
-                </div>
+                    <ul class="tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>MySQL</li><li>SEO</li></ul>
+                </article>
 
-                <!-- Labelt — Estagiário BI -->
-                <div class="experience-card bg-gray-800 rounded-xl p-6 md:p-8 shadow-xl border-l-4 border-purple-700"
-                    data-aos="fade-up">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="exp-logo-wrap bg-white">
-                            <img src="img/logo.png" alt="Labelt Logo">
+                <article class="card experience-card" data-reveal>
+                    <header class="experience-header">
+                        <img src="img/logo.png" width="48" height="48" alt="" loading="lazy">
+                        <div><p class="organization">Labelt</p><h3>Estagiário de Digital Solutions &amp; BI</h3></div>
+                    </header>
+                    <p class="period">Janeiro – abril de 2026</p>
+                    <ul class="experience-points">
+                        <li>Desenvolvi e mantive o site institucional.</li>
+                        <li>Criei dashboards no Power BI, Tableau e Looker Studio.</li>
+                        <li>Preparei dados com ETL e analisei KPIs para diferentes equipes.</li>
+                    </ul>
+                    <ul class="tags" aria-label="Tecnologias"><li>Power BI</li><li>Tableau</li><li>Looker Studio</li><li>Python</li><li>Power Query</li></ul>
+                </article>
+
+                <article class="card experience-card" data-reveal>
+                    <header class="experience-header">
+                        <img src="img/rc.jfif" width="48" height="48" alt="" loading="lazy">
+                        <div><p class="organization">RC (RNPC)</p><h3>Analista de TI</h3></div>
+                    </header>
+                    <p class="period">Julho de 2025 – janeiro de 2026</p>
+                    <ul class="experience-points">
+                        <li>Tratei dados de Excel e CSV e criei dashboards de desempenho de lojas em São Paulo.</li>
+                        <li>Automatizei rotinas no Excel e Power Query, reduzindo em <strong>50%</strong> o tempo de manipulação manual.</li>
+                        <li>Melhorei a confiabilidade dos dados em <strong>mais de 60%</strong>.</li>
+                    </ul>
+                    <ul class="tags" aria-label="Tecnologias e práticas"><li>Power BI</li><li>Excel</li><li>Power Query</li><li>ETL</li><li>KPIs</li></ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section-band" id="skills" aria-labelledby="skills-title" tabindex="-1">
+            <div class="shell">
+                <div class="section-heading" data-reveal><h2 id="skills-title">Habilidades<span>.</span></h2></div>
+                <div class="skill-grid">
+                    <article class="card skill-card" data-reveal>
+                        <h3>Desenvolvimento web e mobile</h3>
+                        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>React Native</li><li>Node.js</li><li>Firebase</li><li>MySQL</li><li>PHP</li><li>Java</li></ul>
+                    </article>
+                    <article class="card skill-card" data-reveal>
+                        <h3>Dados e automação</h3>
+                        <ul class="tags"><li>Power BI</li><li>Python</li><li>Pandas</li><li>Excel</li><li>Power Query</li><li>Tableau</li><li>Looker Studio</li><li>Colab</li><li>Jupyter</li></ul>
+                    </article>
+                    <article class="card skill-card" data-reveal>
+                        <h3>Design e colaboração</h3>
+                        <ul class="tags"><li>Figma</li><li>Git</li><li>GitHub</li><li>Scrum</li><li>SEO</li><li>Acessibilidade</li></ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section shell" id="education" aria-labelledby="education-title" tabindex="-1">
+            <div class="section-heading" data-reveal><h2 id="education-title">Formação<span>.</span></h2></div>
+            <div class="education-layout">
+                <ol class="timeline" aria-label="Linha do tempo acadêmica">
+                    <li class="timeline-item" data-reveal>
+                        <div>
+                            <p class="timeline-date">Janeiro de 2025 – dezembro de 2026</p>
+                            <h3>Análise e Desenvolvimento de Sistemas</h3>
+                            <p>Ensino superior · SENAI Armando de Arruda Pereira</p>
+                            <p class="period">Em andamento</p>
                         </div>
-                        <div class="exp-text">
-                            <h3 class="text-lg font-bold text-white leading-tight">Estagiário — Digital Solutions & BI
-                            </h3>
-                            <p class="gradient-text font-semibold text-sm">Labelt</p>
-                            <span
-                                class="inline-block mt-1 bg-gray-600 text-white text-xs px-3 py-1 rounded-full">Janeiro
-                                2026 – Abril 2026</span>
+                    </li>
+                    <li class="timeline-item" data-reveal>
+                        <div>
+                            <p class="timeline-date">Dezembro de 2024</p>
+                            <h3>Técnico em Análise e Desenvolvimento de Sistemas</h3>
+                            <p>SENAI A. Jacob Lafer</p>
                         </div>
-                    </div>
-                    <ul class="text-gray-300 text-sm space-y-2 mb-5 list-disc list-inside">
-                        <li>Desenvolvimento web full-cycle: concepção, front-end e manutenção do site institucional.
+                    </li>
+                    <li class="timeline-item" data-reveal>
+                        <div>
+                            <p class="timeline-date">Dezembro de 2024</p>
+                            <h3>Ensino Médio</h3>
+                            <p>SESI Jardim Ana Maria, Santo André</p>
+                        </div>
+                    </li>
+                </ol>
+                <div class="card credentials" data-reveal>
+                    <h3>Certificações</h3>
+                    <ul>
+                        <li>
+                            <a href="https://www.credly.com/badges/c637e860-2aa5-46b0-b044-7cf2e80bab2f/public_url" target="_blank" rel="noopener noreferrer">
+                                <span><strong>AWS Cloud Security Foundations</strong><small>AWS Academy · Out. 2025</small></span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
                         </li>
-                        <li>Criação de dashboards interativos no Power BI, Tableau e Google Looker Studio.</li>
-                        <li>Processos de ETL com Power Query e Google Colab (Python/Pandas).</li>
-                        <li>Cálculo de KPIs e análise exploratória com geração de insights estratégicos.</li>
-                        <li>Suporte técnico-analítico a equipes de diferentes departamentos.</li>
+                        <li>
+                            <a href="https://www.credly.com/badges/0276a7f3-5436-4773-ae4c-e8636eb13e4d/public_url" target="_blank" rel="noopener noreferrer">
+                                <span><strong>AWS Cloud Foundations</strong><small>AWS Academy · Out. 2025</small></span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.sp.senai.br/consulta-certificado?qrcode=12325173641/15250493" target="_blank" rel="noopener noreferrer">
+                                <span><strong>Microsoft Power BI</strong><small>SENAI · Ago. 2025 · 32 h</small></span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.sp.senai.br/consulta-certificado?qrcode=12326174500/15557469" target="_blank" rel="noopener noreferrer">
+                                <span><strong>Excel Avançado</strong><small>SENAI · Fev. 2026 · 40 h</small></span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.sp.senai.br/consulta-certificado?qrcode=00029068/7212152" target="_blank" rel="noopener noreferrer">
+                                <span><strong>Desvendando a Blockchain</strong><small>SENAI · Out. 2024 · 20 h</small></span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.sp.senai.br/consulta-certificado?qrcode=00029075/7212152" target="_blank" rel="noopener noreferrer">
+                                <span><strong>Web 3.0</strong><small>SENAI · Out. 2024 · 20 h</small></span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.sp.senai.br/consulta-certificado?qrcode=00021791/7212152" target="_blank" rel="noopener noreferrer">
+                                <span><strong>Desvendando o 5G</strong><small>SENAI · Mai. 2023 · 15 h</small></span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.sp.senai.br/consulta-certificado?qrcode=00021789/7212152" target="_blank" rel="noopener noreferrer">
+                                <span><strong>Privacidade e Proteção de Dados (LGPD)</strong><small>SENAI · Mai. 2023 · 4 h</small></span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.sp.senai.br/consulta-certificado?qrcode=00025743/7212152" target="_blank" rel="noopener noreferrer">
+                                <span><strong>Segurança Cibernética</strong><small>SENAI · Fev. 2024 · 8 h</small></span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </li>
                     </ul>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">Power BI</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">Tableau</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">Looker Studio</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">Python / Pandas</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">ETL</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">HTML5 / CSS3 / JS</span>
-                    </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- RC — Analista TI -->
-                <div class="experience-card bg-gray-800 rounded-xl p-6 md:p-8 shadow-xl border-l-4 border-red-900"
-                    data-aos="fade-up">
-                    <div class="flex items-center gap-4 mb-4">
-                        <div class="exp-logo-wrap rounded-full">
-                            <img src="img/rc.jfif" alt="RC Logo">
-                        </div>
-                        <div class="exp-text">
-                            <h3 class="text-lg font-bold text-white leading-tight">Analista de T.I</h3>
-                            <p class="gradient-text font-semibold text-sm">RC (RNPC)</p>
-                            <span class="inline-block mt-1 bg-gray-600 text-white text-xs px-3 py-1 rounded-full">Julho
-                                2025 – Janeiro 2026</span>
-                        </div>
+        <section class="section shell" id="contact" aria-labelledby="contact-title" tabindex="-1">
+            <div class="card contact-layout" data-reveal>
+                <div>
+                    <div class="section-heading">
+                        <h2 id="contact-title">Vamos conversar<span>?</span></h2>
+                        <p>Para falar sobre projetos ou oportunidades, me encontre por aqui.</p>
                     </div>
-                    <ul class="text-gray-300 text-sm space-y-2 mb-5 list-disc list-inside">
-                        <li>Limpeza e tratamento de dados em grandes volumes (Data Cleaning, ETL — Excel, CSV).</li>
-                        <li>Dashboards no Power BI com mapas interativos e análise de desempenho de lojas em SP.</li>
-                        <li>Cálculo de KPIs: ticket médio, taxa de conversão, sazonalidade e métricas de estoque.</li>
-                        <li>Automação no Excel/Power Query — redução de 50% no tempo de manipulação manual.</li>
-                        <li>Aumento de +60% na confiabilidade dos dados e agilidade na geração de relatórios.</li>
+                    <ul class="contact-links">
+                        <li><a href="mailto:viniciusvieiradacosta33@gmail.com">viniciusvieiradacosta33@gmail.com <span aria-hidden="true">↗</span></a></li>
+                        <li><a href="tel:+5511947910845">+55 11 94791-0845 <span aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://linkedin.com/in/vinicius-vieira-da-costa" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></li>
+                        <li><a href="https://github.com/vinioff" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
                     </ul>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">Power BI</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">Power Query</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">Excel Avançado</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">ETL</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">Georreferenciamento</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-xs">KPIs</span>
-                    </div>
+                    <p class="location">São Paulo, Brasil</p>
                 </div>
+                <img class="contact-photo" src="img/contact.webp" width="480" height="770" alt="Vinicius Vieira"
+                    loading="lazy">
             </div>
-        </div><br>
-    </section>
+        </section>
+    </main>
 
-    <!-- Seção Habilidades -->
-    <section id="skills" class="py-16 bg-black border-t border-b border-red-900">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-12 text-center text-red-600" data-aos="fade-up">Habilidades</h2>
-            <!-- Habilidades Técnicas -->
-            <div class="mb-16" data-aos="fade-up">
-                <h3 class="text-xl font-semibold mb-6 gradient-text">Técnicas</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div
-                        class="tech-card bg-gray-800 p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-between">
-                        <img src="img/react.png" class="logos"
-                            alt="external-react-a-javascript-library-for-building-user-interfaces-logo-color-tal-revivo"
-                            loading="lazy">
-
-                        <span class="text-lg font-medium text-white">React Native</span>
-                    </div>
-                    <div
-                        class="tech-card bg-gray-800 p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-between">
-                        <img src="img/nodejs.svg" alt="Node.js Logo" class="w-12 h-12 mr-4" loading="lazy">
-                        <span class="text-lg font-medium text-white">Node.js</span>
-                    </div>
-                    <div
-                        class="tech-card bg-gray-800 p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-between">
-                        <img src="img/react.png" class="logos"
-                            alt="external-react-a-javascript-library-for-building-user-interfaces-logo-color-tal-revivo"
-                            loading="lazy">
-
-                        <span class="text-lg font-medium text-white">React</span>
-                    </div>
-                    <div
-                        class="tech-card bg-gray-800 p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-between">
-                        <img src="img/firebase.svg" alt="Firebase Logo" class="w-12 h-12 mr-4" loading="lazy">
-                        <span class="text-lg font-medium text-white">Firebase</span>
-                    </div>
-                    <div
-                        class="tech-card bg-gray-800 p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-between">
-                        <img src="img/mysql.svg" alt="MySQL Logo" class="w-12 h-12 mr-4" loading="lazy">
-                        <span class="text-lg font-medium text-white">MySQL</span>
-                    </div>
-                    <div
-                        class="tech-card bg-gray-800 p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-between">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-plain.svg" alt="PHP Logo"
-                            class="w-12 h-12 mr-4" loading="lazy">
-                        <span class="text-lg font-medium text-white">PHP</span>
-                    </div>
-                    <div
-                        class="tech-card bg-gray-800 p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-between">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
-                            alt="Java Logo" class="w-12 h-12 mr-4" loading="lazy">
-                        <span class="text-lg font-medium text-white">Java</span>
-                    </div>
-                    <div
-                        class="tech-card bg-gray-800 p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-between">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-                            alt="Python Logo" class="w-12 h-12 mr-4" loading="lazy">
-                        <span class="text-lg font-medium text-white">Python</span>
-                    </div>
-                    <div
-                        class="tech-card bg-gray-800 p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-between">
-                        <img src="img/power.png" alt="Power BI Logo" class="w-12 h-12 mr-4" loading="lazy">
-                        <span class="text-lg font-medium text-white">Power BI</span>
-                    </div>
-
-                    <div
-                        class="tech-card bg-gray-800 p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-between">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"
-                            alt="Figma Logo" class="w-12 h-12 mr-4" loading="lazy">
-                        <span class="text-lg font-medium text-white">Figma</span>
-                    </div>
-
-                    <div
-                        class="tech-card bg-gray-800 p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-between">
-                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                            alt="JavaScript Logo" class="w-12 h-12 mr-4" loading="lazy"> <span
-                            class="text-lg font-medium text-white">JS</span>
-                    </div>
-
-                    <div
-                        class="tech-card bg-gray-800 p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-between">
-                        <img src="img/icons8-github.svg" class="logos" alt="github" loading="lazy"> <span
-                            class="text-lg font-medium text-white">GitHub</span>
-                    </div>
-
-
-                    <div
-                        class="tech-card bg-gray-800 p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-between">
-                        <img src="img/colab.svg" alt="github" class="logos" loading="lazy"> <span
-                            class="text-lg font-medium text-white">Colab</span>
-                    </div>
-
-                    <div
-                        class="tech-card bg-gray-800 p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-between">
-                        <img src="img/jupyter.png" alt="jupyter" class="logos" loading="lazy"> <span
-                            class="text-lg font-medium text-white">Jupyter</span>
-                    </div>
-
-                    <div
-                        class="tech-card bg-gray-800 p-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-between">
-                        <img src="img/git.svg" alt="git" class="logos" loading="lazy"> <span
-                            class="text-lg font-medium text-white">Git</span>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Seção Projetos com Carrossel Bootstrap -->
-    <section id="projects" class="py-16 bg-black border-t border-b border-red-900">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-12 text-center text-red-600" data-aos="fade-up">Projetos em Destaque</h2>
-            <div class="max-w-4xl mx-auto space-y-12" data-aos="fade-up">
-
-                <!-- Carrossel do Projeto 1 -->
-                <div id="catAssistCarousel" class="carousel slide">
-                    <div class="carousel-inner">
-                        <!-- Item 1 do Carrossel -->
-                        <div class="carousel-item active">
-                            <div class="bg-gray-800 p-8 rounded-xl shadow-sm text-white">
-                                <h3 class="text-2xl font-semibold mb-4 gradient-text">CAT-Assist (2024)</h3>
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                                    <div class="gif-container">
-                                        <img src="img/Luna.gif" alt="CAT-Assist" loading="lazy">
-                                    </div>
-                                    <img src="img/cadastro.png" alt="CAT-Assist Mobile" class="rounded-lg shadow"
-                                        loading="lazy">
-                                    <img src="img/sobrenos.png" alt="Placeholder 1" class="rounded-lg shadow"
-                                        loading="lazy">
-                                    <img src="img/chat.png" alt="Placeholder 2" class="rounded-lg shadow"
-                                        loading="lazy">
-                                </div>
-                                <p class="mb-6 text-lg">
-                                    Desenvolvido para modernizar e complementar os serviços de atendimento do CAT 166
-                                    (SESI), este projeto surgiu como solução para um problema real: a comunicação
-                                    defasada entre a empresa e os usuários, que dependia majoritariamente de processos
-                                    manuais, lentos e centralizados em poucas pessoas.
-
-                                    A plataforma — composta por um site e um aplicativo — foi criada para ampliar e
-                                    agilizar o acesso às informações, oferecendo uma experiência digital integrada e
-                                    acessível aos usuários.
-
-                                    O grande diferencial foi a implementação da Luna, um chatbot sendo um mascote de
-                                    gata, desenvolvido com IA para oferecer atendimento automatizado 24/7. Além de
-                                    tornar o suporte mais eficiente, a Luna trouxe um toque lúdico e acolhedor à
-                                    interação com o público.
-                                </p>
-                                <div class="flex flex-wrap gap-2 mb-6">
-                                    <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">Node.js</span>
-                                    <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">React</span>
-                                    <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">React
-                                        Native</span>
-                                    <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">Firebase</span>
-                                    <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">Google
-                                        API</span>
-                                </div>
-                                <div class="github-links">
-                                    <p>Código fonte:</p>
-                                    <a href="https://github.com/vinioff/CAT-Assist-Web.git" target="_blank"
-                                        rel="noopener noreferrer" aria-label="Repositório Web do CAT-Assist">Repositório
-                                        Web</a>
-                                    <br>
-                                    <a href="https://github.com/vinioff/CAT-Assist-Mobile.git" target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="Repositório Mobile do CAT-Assist">Repositório Mobile</a>
-                                    <p class="mt-4 text-gray-400 text-sm italic">"Ei, explorador de códigos! Se você
-                                        curtiu o CAT-Assist, dá uma olhada no meu GitHub: https://github.com/vinioff.
-                                        Tem mais projetos incríveis esperando por você — quem sabe o próximo hit viral
-                                        não está lá? 😼🚀"</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Item 2 do Carrossel (para permitir deslizar) -->
-                        <div class="carousel-item">
-                            <div class="bg-gray-800 p-8 rounded-xl shadow-sm text-white">
-                                <h3 class="text-2xl font-semibold mb-4 gradient-text">CAT-Assist (2024) - Mobile</h3>
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                                    <img src="img/login_mobile.png" alt="Placeholder 3" class="rounded-lg shadow"
-                                        loading="lazy">
-                                    <img src="img/cadastro_mobile.png" alt="Placeholder 4" class="rounded-lg shadow"
-                                        loading="lazy">
-                                    <img src="img/login_mobile.png" alt="Placeholder 5" class="rounded-lg shadow"
-                                        loading="lazy">
-                                    <img src="img/chat_mobile_luna.png" alt="Placeholder 6" class="rounded-lg shadow"
-                                        loading="lazy">
-                                </div>
-                                <p class="mb-6 text-lg">
-                                    O CAT-Assist Mobile é a versão otimizada para dispositivos móveis do sistema de
-                                    atendimento do CAT 166 (SESI), desenvolvido em React Native para oferecer uma
-                                    experiência ágil, acessível e moderna diretamente no celular do usuário.
-
-                                    Com o mesmo poder de recursos da versão web, o aplicativo mobile traz todos os
-                                    benefícios da Luna — a assistente virtual com personalidade de gata — para onde o
-                                    usuário estiver.
-                                </p>
-                                <div class="flex flex-wrap gap-2 mb-6">
-                                    <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">Node.js</span>
-                                    <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">React</span>
-                                    <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">React
-                                        Native</span>
-                                    <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">Firebase</span>
-                                    <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">Google
-                                        API</span>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#catAssistCarousel"
-                        data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon bg-red-600" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#catAssistCarousel"
-                        data-bs-slide="next">
-                        <span class="carousel-control-next-icon bg-red-600" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
-                </div>
-
-                <!-- Projeto GBL Elétrica -->
-                <div class="bg-gray-800 p-8 rounded-xl shadow-sm text-white">
-                    <h3 class="text-2xl font-semibold mb-4 gradient-text">GBL Elétrica (2026)</h3>
-                    <div class="mb-6">
-                        <img src="img/gbl.jpg" alt="GBL Elétrica" class="rounded-lg shadow w-full" loading="lazy">
-                    </div>
-                    <p class="mb-6 text-lg">
-                        Site profissional desenvolvido para a GBL Elétrica, empresa de manutenção e instalações
-                        elétricas. Projeto realizado de ponta a ponta: design, desenvolvimento, configuração de
-                        banco de dados, hospedagem e backups, com adequação à LGPD.
-                    </p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">HTML5</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">CSS3</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">JavaScript</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">Microsoft Clarity</span>
-                    </div>
-                    <a href="https://gbl-app.com.br/" target="_blank" rel="noopener noreferrer"
-                        class="text-red-600 hover:underline" aria-label="Visitar site da GBL Elétrica">Visitar site</a>
-                </div>
-
-                <!-- Projeto FEBOX Vidros -->
-                <div class="bg-gray-800 p-8 rounded-xl shadow-sm text-white">
-                    <h3 class="text-2xl font-semibold mb-4 gradient-text">FEBOX Vidros (2026)</h3>
-                    <div class="mb-6">
-                        <img src="https://www.feboxsvidro.com.br/assets/images/sacadas/sacada-01-1400.webp" alt="FEBOX Vidros" class="rounded-lg shadow w-full" loading="lazy">
-                    </div>
-                    <p class="mb-6 text-lg">
-                        Site institucional desenvolvido para a FEBOX Vidros, vidraçaria especializada na Grande São Paulo
-                        com atuação desde 2015. Projeto completo de ponta a ponta: design, desenvolvimento, SEO,
-                        portfólio interativo com galeria filtrada por categoria, formulário de contato integrado ao
-                        WhatsApp e adequação à LGPD.
-                    </p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">HTML5</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">CSS3</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">JavaScript</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">SEO</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">LGPD</span>
-                    </div>
-                    <a href="https://feboxsvidro.com.br/" target="_blank" rel="noopener noreferrer"
-                        class="text-red-600 hover:underline" aria-label="Visitar site da FEBOX Vidros">Visitar site</a>
-                </div>
-
-            </div>
-            <!-- Nova subseção para outros projetos -->
-            <h2 class="text-3xl font-bold mb-12 text-center text-red-600 mt-16" data-aos="fade-up">Outros Projetos</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto" data-aos="fade-up">
-                <!-- Projeto SharksSports -->
-                <div class="bg-gray-800 p-8 rounded-xl shadow-sm text-white">
-                    <h3 class="text-2xl font-semibold mb-4 gradient-text">SharksSports (2023)</h3>
-                    <img src="img/shark.jpeg" alt="SharksSports" class="rounded-lg shadow mb-4" loading="lazy">
-                    <p class="mb-6 text-lg">
-                        A SharkSports é um projeto acadêmico de loja virtual fitness desenvolvido em PHP e MySQL para
-                        demonstração de programação web. Simula um ambiente de e-commerce com catálogo dinâmico e
-                        carrinho, especializado em produtos fitness como suplementos e equipamentos.
-                    </p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">PHP</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">MySQL</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">JavaScript</span>
-                    </div>
-                    <a href="https://github.com/vinioff/sharksports" target="_blank" rel="noopener noreferrer"
-                        class="text-red-600 hover:underline" aria-label="Ver SharksSports no GitHub">Ver no GitHub</a>
-                </div>
-                <!-- Projeto Cotações -->
-                <div class="bg-gray-800 p-8 rounded-xl shadow-sm text-white">
-                    <h3 class="text-2xl font-semibold mb-4 gradient-text">Cotações (2024)</h3>
-                    <img src="img/dinheiro.jpg" alt="Cotações" class="rounded-lg shadow mb-4" loading="lazy">
-                    <p class="mb-6 text-lg">
-                        Atualizador de Cotações é um sistema de automação financeira desenvolvido em Python que realiza
-                        a coleta automática de cotações em tempo real do Dólar, Euro, Bitcoin e Libra através de API,
-                        armazenando os dados em planilha Excel com histórico completo. O projeto permite a atualização
-                        das cotações através de um botão no Excel utilizando macros VBA, oferecendo uma solução
-                        integrada para usuários que necessitam de acompanhamento de câmbio e criptomoedas de forma
-                        prática e eficiente, com possibilidade de conexão com Power BI para análise e visualização de
-                        dados.
-                    </p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">Python</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">Pandas</span>
-                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm">Power BI</span>
-                    </div>
-                    <a href="https://github.com/vinioff/BI---Cota-o" target="_blank" rel="noopener noreferrer"
-                        class="text-red-600 hover:underline" aria-label="Ver Cotações no GitHub">Ver no GitHub</a>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Formação Section -->
-    <section id="education" class="py-16 bg-black border-t border-b border-red-900">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-12 text-center text-red-600" data-aos="fade-up">Formação</h2>
-
-            <div class="max-w-4xl mx-auto space-y-8">
-                <!-- Linha do Tempo da Formação -->
-                <div class="relative" data-aos="fade-up">
-                    <div
-                        class="absolute left-5 md:left-1/2 h-full w-0.5 bg-gray-600 transform -translate-x-1/2 hidden md:block">
-                    </div>
-
-                    <!-- Item 1 -->
-                    <div class="mb-8 flex flex-col md:flex-row justify-between items-center w-full right-timeline">
-                        <div class="order-1 w-full md:w-5/12"></div>
-                        <div class="z-20 flex items-center order-1 bg-red-600 shadow-xl w-8 h-8 rounded-full">
-                            <span class="mx-auto font-semibold text-lg text-white">1</span>
-                        </div>
-                        <div class="order-1 bg-gray-800 rounded-lg shadow-xl w-full md:w-5/12 px-6 py-4 text-white">
-                            <h3 class="mb-1 font-bold text-lg text-red-600">Ensino Superior, Análise e Desenvolvimento
-                                de Sistemas</h3>
-                            <p class="text-sm text-red-400 flex items-center"><img src="img/icon.png" alt="SENAI Logo"
-                                    class="mr-2 h-8 w-auto" loading="lazy">SENAI - Armando de Arruda Pereira</p>
-                            <p class="text-sm text-gray-400">Janeiro 2025 – Dezembro de 2026 (Em andamento)</p>
-                        </div>
-                    </div>
-
-                    <!-- Item 2 -->
-                    <div class="mb-8 flex flex-col md:flex-row justify-between items-center w-full left-timeline">
-                        <div class="order-1 bg-gray-800 rounded-lg shadow-xl w-full md:w-5/12 px-6 py-4 text-white">
-                            <h3 class="mb-1 font-bold text-lg text-red-600">Técnico em Análise e Desenvolvimento de
-                                Sistemas</h3>
-                            <p class="text-sm text-red-400 flex items-center"><img src="img/icon.png" alt="SENAI Logo"
-                                    class="mr-2 h-8 w-auto" loading="lazy">SENAI – A. Jacob Lafer</p>
-                            <p class="text-sm text-gray-400">Concluído em dezembro de 2024</p>
-                        </div>
-                        <div class="z-20 flex items-center order-1 bg-red-600 shadow-xl w-8 h-8 rounded-full">
-                            <span class="mx-auto font-semibold text-lg text-white">2</span>
-                        </div>
-                        <div class="order-1 w-full md:w-5/12"></div>
-                    </div>
-
-                    <!-- Item 3 -->
-                    <div class="mb-8 flex flex-col md:flex-row justify-between items-center w-full right-timeline">
-                        <div class="order-1 w-full md:w-5/12"></div>
-                        <div class="z-20 flex items-center order-1 bg-red-600 shadow-xl w-8 h-8 rounded-full">
-                            <span class="mx-auto font-semibold text-lg text-white">3</span>
-                        </div>
-                        <div class="order-1 bg-gray-800 rounded-lg shadow-xl w-full md:w-5/12 px-6 py-4 text-white">
-                            <h3 class="mb-1 font-bold text-lg text-red-600">Ensino Médio completo</h3>
-                            <p class="text-sm text-red-400 flex items-center"><img src="img/icon2.png" alt="SESI Logo"
-                                    class="logo-sesi" loading="lazy">SESI - Jardim Ana Maria, Santo André</p>
-                            <p class="text-sm text-gray-400">Concluído em dezembro de 2024</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Certificações -->
-                <div data-aos="fade-up">
-
-                    <h3 class="text-xl font-semibold mb-6 gradient-text">Certificações</h3>
-                    <div class="bg-gray-800 p-6 rounded-xl shadow-sm text-white">
-                        <div class="space-y-4">
-                            <div class="border-b pb-4 border-gray-600 flex items-start">
-                                <img src="img/aws (3).png" alt="AWS Logo" class="logo-aws mr-4 flex-shrink-0"
-                                    loading="lazy">
-                                <a href="https://www.credly.com/badges/c637e860-2aa5-46b0-b044-7cf2e80bab2f/public_url"
-                                    target="_blank" rel="noopener noreferrer"
-                                    aria-label="Ver certificado AWS Cloud Foundation" class="flex-grow">
-                                    <h4 class="font-semibold text-red-600">AWS Cloud Security Foundations <span
-                                            class="text-green-500 text-xs">(Verificado)</span></h4>
-                                    <p class="text-sm text-gray-400">AWS Academy Graduate | Concluído em Outubro de 2025
-                                    </p>
-                                    <p class="text-xs text-gray-500 mt-1">O Curso de Aperfeiçoamento Profissional AWS
-                                        Academy Cloud Security Foundations tem por objetivo o desenvolvimento de
-                                        competências relativas à segurança na nuvem, abrangendo princípios de
-                                        cibersegurança, gerenciamento de identidade e acesso, criptografia, segurança de
-                                        rede e conformidade, por meio dos conteúdos formativos da AWS Academy,
-                                        possibilitando que o profissional pleiteie a certificação AWS Certified Cloud
-                                        Practitioner com ênfase em segurança.</p>
-                                </a>
-                            </div>
-                            <div class="border-b pb-4 border-gray-600 flex items-start">
-                                <img src="img/aws (3).png" alt="AWS Logo" class="logo-aws mr-4 flex-shrink-0"
-                                    loading="lazy">
-                                <a href="https://www.credly.com/badges/0276a7f3-5436-4773-ae4c-e8636eb13e4d/public_url"
-                                    target="_blank" rel="noopener noreferrer"
-                                    aria-label="Ver certificado AWS Cloud Foundations Security" class="flex-grow">
-                                    <h4 class="font-semibold text-red-600">AWS Cloud Foundations <span
-                                            class="text-green-500 text-xs">(Verificado)</span></h4>
-                                    <p class="text-sm text-gray-400">AWS Academy Graduate | Concluído em Outubro de 2025
-                                    </p>
-                                    <p class="text-xs text-gray-500 mt-1">O Curso de Aperfeiçoamento Profissional AWS
-                                        Academy Cloud Foundations tem por objetivo o desenvolvimento de competências
-                                        relativas aos conceitos fundamentais de computação em nuvem, incluindo serviços
-                                        principais da AWS, segurança, arquitetura, precificação e suporte, por meio dos
-                                        conteúdos formativos da AWS Academy, possibilitando que o profissional pleiteie
-                                        a certificação AWS Certified Cloud Practitioner.</p>
-                                </a>
-                            </div>
-                            <div class="border-b pb-4 border-gray-600 flex items-start">
-                                <img src="img/icon.png" alt="SENAI Logo" class="mr-4 h-12 w-auto flex-shrink-0"
-                                    loading="lazy">
-                                <a href="https://www.sp.senai.br/consulta-certificado?qrcode=12325173641/15250493"
-                                    target="_blank" rel="noopener noreferrer"
-                                    aria-label="Ver certificado Microsoft Power BI" class="flex-grow">
-                                    <h4 class="font-semibold text-red-600">Microsoft Power BI - 32h <span
-                                            class="text-green-500 text-xs">(Verificado)</span></h4>
-                                    <p class="text-sm text-gray-400">SENAI Armando de Arruda Pereira | Concluído em
-                                        agosto de 2025</p>
-                                    <p class="text-xs text-gray-500 mt-1">Preparação de dados, criação de modelos ETL,
-                                        visualização de dados e desenvolvimento de competências analíticas.</p>
-                                </a>
-                            </div>
-                            <div class="border-b pb-4 border-gray-600 flex items-start">
-                                <img src="img/icon.png" alt="SENAI Logo" class="mr-4 h-12 w-auto flex-shrink-0"
-                                    loading="lazy">
-                                <a href="https://www.sp.senai.br/consulta-certificado?qrcode=12326174500/15557469"
-                                    target="_blank" rel="noopener noreferrer"
-                                    aria-label="Ver certificado Microsoft Power BI" class="flex-grow">
-                                    <h4 class="font-semibold text-red-600">EXCEL AVANÇADO - 40H <span
-                                            class="text-green-500 text-xs">(Verificado)</span></h4>
-                                    <p class="text-sm text-gray-400">SENAI Armando de Arruda Pereira | Concluído em
-                                        Fevereiro de 2026</p>
-                                    <p class="text-xs text-gray-500 mt-1">Estruturação, tratamento e proteção de dados,
-                                        modelagem de cálculos com funções complexas aninhadas, análise e visualização
-                                        via tabelas e gráficos dinâmicos e automação de processos através de Macros e
-                                        VBA.</p>
-                                </a>
-                            </div>
-                            <div class="border-b pb-4 border-gray-600 flex items-start">
-                                <img src="img/icon.png" alt="SENAI Logo" class="mr-4 h-12 w-auto flex-shrink-0"
-                                    loading="lazy">
-                                <a href="https://www.sp.senai.br/consulta-certificado?qrcode=00029068/7212152"
-                                    target="_blank" rel="noopener noreferrer"
-                                    aria-label="Ver certificado Desvendando a Blockchain" class="flex-grow">
-                                    <h4 class="font-semibold text-red-600">Desvendando a Blockchain - 20h <span
-                                            class="text-green-500 text-xs">(Verificado)</span></h4>
-                                    <p class="text-sm text-gray-400">SENAI A. Jacob Lafer | Concluído em outubro de 2024
-                                    </p>
-                                    <p class="text-xs text-gray-500 mt-1">Definição e componentes da Blockchain, análise
-                                        de funcionamento e aplicações práticas.</p>
-                                </a>
-                            </div>
-
-                            <div class="border-b pb-4 border-gray-600 flex items-start">
-                                <img src="img/icon.png" alt="SENAI Logo" class="mr-4 h-12 w-auto flex-shrink-0"
-                                    loading="lazy">
-                                <a href="https://www.sp.senai.br/consulta-certificado?qrcode=00029075/7212152"
-                                    target="_blank" rel="noopener noreferrer" aria-label="Ver certificado Web 3.0"
-                                    class="flex-grow">
-                                    <h4 class="font-semibold text-red-600">Web 3.0 - 20h <span
-                                            class="text-green-500 text-xs">(Verificado)</span></h4>
-                                    <p class="text-sm text-gray-400">SENAI A. Jacob Lafer | 04/03/2024 a 31/10/2024</p>
-                                    <p class="text-xs text-gray-500 mt-1">História da Internet, Web Semântica, Digital
-                                        Twin, DAO, DApps, Metaverso e Realidades Virtuais.</p>
-                                </a>
-                            </div>
-                            <div class="border-b pb-4 border-gray-600 flex items-start">
-                                <img src="img/icon.png" alt="SENAI Logo" class="mr-4 h-12 w-auto flex-shrink-0"
-                                    loading="lazy">
-                                <a href="https://www.sp.senai.br/consulta-certificado?qrcode=00021791/7212152"
-                                    target="_blank" rel="noopener noreferrer"
-                                    aria-label="Ver certificado Desvendando o 5G" class="flex-grow">
-                                    <h4 class="font-semibold text-red-600">Desvendando o 5G - 15h <span
-                                            class="text-green-500 text-xs">(Verificado)</span></h4>
-                                    <p class="text-sm text-gray-400">SENAI A. Jacob Lafer | 02/05/2023 a 26/05/2023</p>
-                                    <p class="text-xs text-gray-500 mt-1">Histórico das gerações celulares, elementos do
-                                        5G, arquiteturas e status de implantação.</p>
-                                </a>
-                            </div>
-                            <div class="border-b pb-4 border-gray-600 flex items-start">
-                                <img src="img/icon.png" alt="SENAI Logo" class="mr-4 h-12 w-auto flex-shrink-0"
-                                    loading="lazy">
-                                <a href="https://www.sp.senai.br/consulta-certificado?qrcode=00021789/7212152"
-                                    target="_blank" rel="noopener noreferrer" aria-label="Ver certificado LGPD"
-                                    class="flex-grow">
-                                    <h4 class="font-semibold text-red-600">Privacidade e Proteção de Dados (LGPD) - 4h
-                                        <span class="text-green-500 text-xs">(Verificado)</span></h4>
-                                    <p class="text-sm text-gray-400">SENAI A. Jacob Lafer | 02/05/2023 a 26/05/2023</p>
-                                    <p class="text-xs text-gray-500 mt-1">Direitos dos titulares, deveres das empresas,
-                                        governança de dados e sanções.</p>
-                                </a>
-                            </div>
-                            <div class="border-b pb-4 border-gray-600 flex items-start">
-                                <img src="img/icon.png" alt="SENAI Logo" class="mr-4 h-12 w-auto flex-shrink-0"
-                                    loading="lazy">
-                                <a href="https://www.sp.senai.br/consulta-certificado?qrcode=00025743/7212152"
-                                    target="_blank" rel="noopener noreferrer"
-                                    aria-label="Ver certificado Segurança Cibernética" class="flex-grow">
-                                    <h4 class="font-semibold text-red-600">Segurança Cibernética - 8h <span
-                                            class="text-green-500 text-xs">(Verificado)</span></h4>
-                                    <p class="text-sm text-gray-400">SENAI A. Jacob Lafer | 02/02/2024</p>
-                                    <p class="text-xs text-gray-500 mt-1">Engenharia social, ameaças cibernéticas e
-                                        segurança em dispositivos e serviços.</p>
-                                </a>
-                            </div>
-                        </div>
-                        <h3 class="mt-6 text-gray-300 text-sm italic">Clique nas minhas Certificações para verificar
-                            suas Credenciais !</h3>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-16 bg-black border-t border-b border-red-900">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-12 text-center text-red-600" data-aos="fade-up">Contato</h2>
-
-            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
-                <div data-aos="fade-right">
-                    <div class="bg-gray-800 p-8 rounded-xl shadow-sm h-full text-white">
-                        <h3 class="text-xl font-semibold mb-6 gradient-text">Informações</h3>
-                        <div class="space-y-4">
-                            <div class="flex items-start">
-                                <i data-feather="phone" class="text-red-500 mr-4 mt-1"></i>
-                                <div>
-                                    <h4 class="font-medium text-red-600">Telefone</h4>
-                                    <p class="text-gray-400"><a href="tel:+5511947910845" target="_blank"
-                                            rel="noopener noreferrer" aria-label="Ligar para +55 11 94791-0845">+55 11
-                                            94791-0845</a></p>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <i data-feather="mail" class="text-red-500 mr-4 mt-1"></i>
-                                <div>
-                                    <h4 class="font-medium text-red-600">Email</h4>
-                                    <p class="text-gray-400"><a href="mailto:viniciusvieiradacosta33@gmail.com"
-                                            target="_blank" rel="noopener noreferrer"
-                                            aria-label="Enviar email para viniciusvieiradacosta33@gmail.com">viniciusvieiradacosta33@gmail.com</a>
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <i data-feather="linkedin" class="text-red-500 mr-4 mt-1"></i>
-                                <div>
-                                    <h4 class="font-medium text-red-600">LinkedIn</h4>
-                                    <p class="text-gray-400"><a href="https://linkedin.com/in/vinicius-vieira-da-costa"
-                                            target="_blank" rel="noopener noreferrer"
-                                            aria-label="Perfil no LinkedIn">linkedin.com/in/vinicius-vieira-da-costa</a>
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <i data-feather="github" class="text-red-500 mr-4 mt-1"></i>
-                                <div>
-                                    <h4 class="font-medium text-red-600">GitHub</h4>
-                                    <p class="text-gray-400"><a href="https://github.com/vinioff" target="_blank"
-                                            rel="noopener noreferrer"
-                                            aria-label="Perfil no GitHub">github.com/vinioff</a></p>
-                                </div>
-                            </div>
-                            <div class="flex items-start">
-                                <i data-feather="map-pin" class="text-red-500 mr-4 mt-1"></i>
-                                <div>
-                                    <h4 class="font-medium text-red-600">Localização</h4>
-                                    <p class="text-gray-400">São Paulo, Brasil</p>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="mt-6 text-gray-400 text-sm italic">E aí, pessoal do recrutamento! Se você achou
-                            interessante o que viu por aqui, dá uma olhada no meu LinkedIn para conversarmos sobre
-                            possíveis oportunidades e também no meu GitHub para ver mais projetos de código que
-                            desenvolvi ao longo da minha carreira. Que tal trocarmos umas ideias?</p>
-                    </div>
-                </div>
-
-                <!-- Imagem Arredondada -->
-                <div class="flex justify-center items-center" data-aos="fade-left">
-                    <div
-                        class="relative w-64 h-96 md:w-80 md:h-96 overflow-hidden rounded-3xl shadow-xl border-4 border-red-900">
-                        <img src="img/face.jpg" alt="Vinicius Vieira - Contato" class="w-full h-full object-cover"
-                            loading="lazy">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-black text-gray-400 py-8 border-t border-red-900">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="mb-4 md:mb-0">
-                    <h2 class="text-2xl font-bold gradient-text">Vinicius Vieira</h2>
-                    <p class="text-gray-500">Desenvolvedor Full-Stack & BI</p>
-                </div>
-                <div class="flex space-x-6">
-                    <a href="https://www.linkedin.com/in/vinicius-vieira-da-costa/" target="_blank"
-                        rel="noopener noreferrer" class="text-gray-400 hover:text-white transition"
-                        aria-label="LinkedIn">
-                        <i data-feather="linkedin"></i>
-                    </a>
-                    <a href="https://github.com/vinioff" target="_blank" rel="noopener noreferrer"
-                        class="text-gray-400 hover:text-white transition" aria-label="GitHub">
-                        <i data-feather="github"></i>
-                    </a>
-                    <a href="mailto:viniciusvieiradacosta33@gmail.com" target="_blank" rel="noopener noreferrer"
-                        class="text-gray-400 hover:text-white transition" aria-label="Email">
-                        <i data-feather="mail"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-500">
-                <p>&copy; 2026 Vinicius Vieira. Todos os direitos reservados.</p>
+    <footer class="site-footer">
+        <div class="shell footer-inner">
+            <p>© 2026 Vinicius Vieira</p>
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/in/vinicius-vieira-da-costa/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/vinioff" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="mailto:viniciusvieiradacosta33@gmail.com">E-mail</a>
+                <a href="#top">Voltar ao topo <span aria-hidden="true">↑</span></a>
             </div>
         </div>
     </footer>
-
-    <!-- Botão Voltar ao Topo -->
-    <a href="#"
-        class="back-to-top fixed bottom-8 right-8 bg-red-600 p-3 rounded-full shadow-lg hover:bg-red-700 transition z-50"
-        aria-label="Voltar ao topo">
-        <i data-feather="arrow-up"></i>
+    <a class="icon-button back-to-top" href="#top" aria-label="Voltar ao topo" hidden>
+        <span aria-hidden="true">↑</span>
     </a>
-
-    <script>
-        AOS.init({
-            duration: 800,
-            easing: 'ease-in-out',
-            once: true
-        });
-        feather.replace();
-
-        // Menu mobile
-        const menuBtn = document.getElementById('menuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        // Fechar menu ao clicar em um link
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
-
-        // Lógica para o botão voltar ao topo
-        const backToTop = document.querySelector('.back-to-top');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 300) {
-                backToTop.style.display = 'block';
-            } else {
-                backToTop.style.display = 'none';
-            }
-        });
-        backToTop.addEventListener('click', (e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    </script>
 </body>
-
 </html>

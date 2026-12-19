@@ -49,3 +49,14 @@ Os tamanhos gzip usam `gzip -n -9` nos arquivos locais. A carga inicial do Light
 - GitHub aparecia vermelho e com ícone em repouso. As quatro linhas de Contato passaram a usar texto neutro e os mesmos links, com o vermelho no hover.
 - Build, lint e Playwright passaram, sem 404 de imagem nem rolagem horizontal. Lighthouse mobile 98/100/100/100 e desktop 100/100/100/100. JS gzip ficou em 1.135 B e CSS gzip passou de 4.949 para 4.962 B.
 - Todos os emissores têm logo e o ajuste foi concluído. Para trocar um arquivo, edite o emissor em `src/data/logos.ts` e rode o build.
+
+## Rodada final de animações
+
+- O diagnóstico reproduziu zero animações com a preferência reduzida e confirmou as entradas sob a preferência padrão. O modo escolhido agora fica salvo em `localStorage`.
+- O hero, as seções, os cards, os chips, a formação e os números ganharam efeitos acionados na entrada, no hover ou no foco. A foto permanece opaca desde o começo para preservar o LCP.
+- Sem JavaScript ou com movimento desligado, o conteúdo fica no estado final. O Playwright mediu mudança no estilo de um card com movimento e estabilidade com o controle desligado.
+- As áreas de toque dos links verificados têm pelo menos 44 px. O teste conferiu o foco, os alts de fotos e projetos, `pt-BR`, a lista de certificados e reflow de 640 px como equivalente ao espaço de uma janela de 1280 px com zoom de 200%.
+- Lighthouse mobile 98/100/100/100 e desktop 100/100/100/100, iguais à rodada anterior. LCP de 2,33 s e 0,56 s, respectivamente. CLS 0 em ambos.
+- JS local gzip 1.135 → 2.070 B e CSS 4.962 → 5.402 B. O motor isolado pesa 1.098 B gzip. A carga inicial mobile ficou em 484 KB.
+- Conferi os cinco vídeos. O sinal mais forte é a borda do card no hover; os efeitos de entrada continuam contidos. Timestamps, parâmetros, referência e links estão em [ANIMACOES.md](ANIMACOES.md).
+- Preview ativo em http://127.0.0.1:4173/. Build, lint e testes Playwright aprovados. As logos históricas escuras continuam documentadas na seção anterior.

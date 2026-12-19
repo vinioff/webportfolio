@@ -582,7 +582,7 @@ body:not(.menu-ready) .site-header { position: static; }
 
 .credentials a {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
     align-items: center;
     gap: .65rem;
     min-height: 44px;
@@ -736,4 +736,24 @@ body:not(.menu-ready) .site-header { position: static; }
     .credentials li { border-bottom: 1px solid var(--border); }
     .credentials li + li { border-top: 0; }
     .timeline { align-content: space-between; }
+}
+
+
+.institution {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+}
+
+.institution-logo {
+    width: 28px;
+    height: 28px;
+    flex: none;
+    object-fit: contain;
+}
+
+.institution-plate {
+    padding: 2px;
+    border-radius: 6px;
+    background: var(--text);
 }

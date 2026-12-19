@@ -192,5 +192,45 @@ export const logos = {
         "src": "src/assets/logos/github.svg",
         "width": 24,
         "height": 24
+    },
+    "SENAI": {
+        "src": "img/icon.png",
+        "width": 444,
+        "height": 113
+    },
+    "SESI": {
+        "src": "img/icon2.png",
+        "width": 320,
+        "height": 320
+    },
+    "AWS Academy": {
+        "src": "img/aws.png",
+        "width": 96,
+        "height": 96
+    },
+    "Blockchain": {
+        "src": "src/assets/logos/blocks.svg",
+        "width": 24,
+        "height": 24
+    },
+    "Web 3.0": {
+        "src": "src/assets/logos/globe.svg",
+        "width": 24,
+        "height": 24
+    },
+    "5G": {
+        "src": "src/assets/logos/radio.svg",
+        "width": 24,
+        "height": 24
+    },
+    "LGPD": {
+        "src": "src/assets/logos/fingerprint.svg",
+        "width": 24,
+        "height": 24
+    },
+    "Cibersegurança": {
+        "src": "src/assets/logos/shield-check.svg",
+        "width": 24,
+        "height": 24
     }
 };

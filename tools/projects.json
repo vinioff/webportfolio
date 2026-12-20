@@ -30,7 +30,9 @@
           "name": "Ver repositório mobile do CAT-Assist"
         }
       ],
-      "gallery": true
+      "gallery": true,
+      "role": "Desenvolvi a plataforma web e mobile e integrei a assistente Luna.",
+      "video": "Grav_ai.mp4"
     },
     {
       "title": "Faculdade SENAI São Caetano do Sul",
@@ -76,7 +78,8 @@
           "href": "https://gbl-app.com.br/",
           "name": "Ver projeto GBL Elétrica"
         }
-      ]
+      ],
+      "role": "Conduzi a entrega do site, do design à hospedagem, incluindo banco de dados e backups."
     },
     {
       "title": "Febox Vidros",
@@ -102,7 +105,8 @@
           "href": "https://feboxsvidro.com.br/",
           "name": "Ver projeto Febox Vidros"
         }
-      ]
+      ],
+      "role": "Desenvolvi o site, a galeria filtrável e o formulário integrado ao WhatsApp."
     },
     {
       "title": "SharksSports",
@@ -126,7 +130,8 @@
           "href": "https://github.com/vinioff/sharksports",
           "name": "Ver projeto SharksSports no GitHub"
         }
-      ]
+      ],
+      "role": "Implementei o catálogo dinâmico e o carrinho da loja acadêmica."
     },
     {
       "title": "Cotações",
@@ -151,7 +156,8 @@
           "href": "https://github.com/vinioff/BI---Cota-o",
           "name": "Ver projeto Cotações no GitHub"
         }
-      ]
+      ],
+      "role": "Automatizei a coleta de cotações e a atualização da planilha."
     }
   ]
 }

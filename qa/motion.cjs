@@ -15,7 +15,7 @@ async function reach(page, locator) {
 }
 
 async function assertCardEntrance(page, enabled) {
-    const card = page.locator('.project-card').last();
+    const card = page.locator('.experience-card').last();
     const history = await card.evaluate(async el => {
         const snapshot = () => {
             const style = getComputedStyle(el);
@@ -63,10 +63,13 @@ async function verify(browser) {
     await chip.focus();
     await page.waitForFunction(item => getComputedStyle(item.querySelector('img')).transform !== 'none', await chip.elementHandle());
 
-    const counter = page.locator('.motion-count span').last();
-    await scrollTo(counter);
-    await page.waitForFunction(node => Number.parseInt(node.textContent) < 60, await counter.elementHandle());
-    await page.waitForFunction(node => node.textContent === '60%', await counter.elementHandle());
+    const metricsPage = await browser.newPage({ viewport: desktop, reducedMotion: 'no-preference' });
+    await metricsPage.goto(url);
+    const animatedCounter = metricsPage.locator('.motion-count span').last();
+    await scrollTo(animatedCounter);
+    await metricsPage.waitForFunction(node => Number.parseInt(node.textContent) < 60, await animatedCounter.elementHandle());
+    await metricsPage.waitForFunction(node => node.textContent === '60%', await animatedCounter.elementHandle());
+    await metricsPage.close();
 
     await control.focus();
     await page.keyboard.press('Enter');
@@ -77,7 +80,7 @@ async function verify(browser) {
     assert.equal(await page.locator('html').getAttribute('data-motion'), 'off');
     await assertCardEntrance(page, false);
     assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
-    assert.equal(await counter.textContent(), '60%');
+    assert.equal(await page.locator('.motion-count span').last().textContent(), '60%');
     for (const width of [360, 390, 640, 768, 1024]) {
         await page.setViewportSize({ width, height: 900 });
         await assertPageContract(page);

@@ -45,7 +45,7 @@ body {
     background: var(--bg);
 }
 
-body:has(.drawer[open]) { overflow: hidden; }
+body:has(dialog[open]) { overflow: hidden; }
 
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
@@ -388,7 +388,7 @@ body:not(.menu-ready) .site-header { position: static; }
 
 .skill-card, .experience-card { border-color: transparent; }
 
-.project-grid, .experience-grid, .skill-grid, .education-layout {
+.experience-grid, .skill-grid, .education-layout {
     display: grid;
     gap: 1rem;
     grid-template-columns: minmax(0, 1fr);
@@ -479,7 +479,6 @@ body:not(.menu-ready) .site-header { position: static; }
 .gallery-web { grid-template-columns: minmax(0, 1fr); }
 .gallery-grid a { display: block; min-height: 44px; }
 .gallery-grid img { width: 100%; border-radius: .4rem; border: 1px solid var(--border); }
-.project-grid { align-items: start; }
 
 .about-layout { display: grid; gap: .25rem 2rem; }
 .about-copy { max-width: 65ch; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.2rem); }
@@ -650,12 +649,11 @@ body:not(.menu-ready) .site-header { position: static; }
     .wide-break { display: initial; }
 
     .section-heading h2 { text-wrap: wrap; }
-    .project-grid, .experience-grid, .skill-grid, .education-layout {
+    .experience-grid, .skill-grid, .education-layout {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.2rem;
     }
 
-    .project-grid { align-items: stretch; }
     .gallery-web { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .about-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
     .about-layout .section-heading { margin-bottom: 0; }
@@ -664,9 +662,6 @@ body:not(.menu-ready) .site-header { position: static; }
 }
 
 @media (min-width: 1050px) {
-    .project-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .project-card { grid-column: span 1; }
-    .project-feature { grid-column: span 2; }
     .experience-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -745,11 +740,6 @@ html:not(.js[data-motion="on"]) *::after {
     gap: .45rem;
 }
 
-/* Hero. The LCP portrait stays fully opaque, including during the delay. */
-html.js[data-motion="on"].motion-intro .portrait {
-    animation: portrait-arrival var(--dur-3) var(--ease-out) 150ms backwards;
-}
-
 html.js[data-motion="on"].motion-intro :is(.eyebrow, .hero-lead, .hero-actions) {
     animation: rise var(--dur-2) var(--ease-out) calc(var(--i) * var(--stagger)) backwards;
 }
@@ -760,7 +750,6 @@ html.js[data-motion="on"].motion-intro .hero h1 b {
     animation: pop 400ms var(--ease-pop) 300ms backwards;
 }
 
-@keyframes portrait-arrival { from { translate: 0 24px; } }
 @keyframes rise { from { translate: 0 16px; opacity: .92; } }
 @keyframes pop { from { scale: 0; } }
 
@@ -775,11 +764,10 @@ html.js[data-motion="on"] .section-heading h2.is-in span {
 }
 
 @media (min-width: 768px) {
-    :is(.project-grid, .experience-grid) { --row-items: 2; }
+    .experience-grid { --row-items: 2; }
 }
 
 @media (min-width: 1050px) {
-    .project-grid { --row-items: 4; }
     .experience-grid { --row-items: 3; }
 }
 
@@ -815,19 +803,9 @@ html.js[data-motion="on"] .skill-card li:focus-visible .skill-logo { transform: 
     html.js[data-motion="on"] .skill-card li:hover .skill-logo { transform: scale(1.12); }
 }
 
-html.js[data-motion="on"] .timeline.is-in::after {
-    animation: draw-line 900ms var(--ease-out) backwards;
-}
-
-html.js[data-motion="on"] .timeline-item.is-in::before {
-    animation: pop 400ms var(--ease-pop) calc(var(--i) * var(--stagger)) backwards;
-}
-
 html.js[data-motion="on"] [data-enter="certificate"].is-in {
     animation: rise var(--dur-2) var(--ease-out) calc(var(--i) * 50ms) backwards;
 }
-
-@keyframes draw-line { from { scale: 1 0; } }
 
 .motion-count {
     display: inline-grid;
@@ -840,3 +818,168 @@ html.js[data-motion="on"] [data-enter="certificate"].is-in {
 }
 
 .motion-count > span, .motion-count::before { grid-area: 1 / 1; }
+
+/* The red strips assemble behind an image that is already visible. */
+.portrait { isolation: isolate; }
+
+.portrait-rails {
+    position: absolute;
+    z-index: -1;
+    inset: -.45rem -.65rem;
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    pointer-events: none;
+}
+
+.portrait-rails span {
+    border-radius: var(--chip-radius);
+    background: var(--accent);
+}
+
+.portrait-rails span:nth-child(2) { margin-inline: -.25rem 1rem; background: #8a1925; }
+.portrait-rails span:nth-child(3) { margin-inline: .9rem -.2rem; }
+
+html.js[data-motion="on"].motion-intro .portrait-rails span {
+    animation: assemble-frame 650ms var(--ease-out) backwards;
+}
+html.js[data-motion="on"].motion-intro .portrait-rails span:nth-child(2) {
+    --rail-offset: 22%;
+    animation-delay: 85ms;
+}
+html.js[data-motion="on"].motion-intro .portrait-rails span:nth-child(3) { animation-delay: 170ms; }
+
+@keyframes assemble-frame { from { transform: translateX(var(--rail-offset, -22%)) scaleX(.72); opacity: 0; } }
+
+/* Markers stay in normal flow while each desktop card sticks to the top. */
+.project-grid {
+    max-width: 68rem;
+    margin-inline: auto;
+}
+
+.project-marker { display: block; }
+.project-card { position: relative; margin-bottom: 1rem; isolation: isolate; }
+.project-card:last-child { margin-bottom: 0; }
+.project-card:focus-within { z-index: 2; }
+.project-card[data-highlighted] { border-color: var(--accent); }
+html[data-motion="off"] .project-card[data-highlighted]:not(:focus-within, :hover) { border-color: var(--border); }
+
+.project-card::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(15rem circle at var(--glow-x, 50%) var(--glow-y, 50%), #ff44552b, transparent 75%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html[data-motion="on"] .project-card:hover::after { opacity: 1; }
+}
+
+@media (width < 900px), (height < 600px) {
+    html.scroll-effects[data-motion="on"] .project-card:not(:last-child) { margin-bottom: -12px; }
+    html.scroll-effects[data-motion="on"] .project-card:not(:last-child) .project-content { padding-bottom: 2.25rem; }
+    html.scroll-effects[data-motion="on"] .project-card:not(:hover, :focus-within) .project-cover img {
+        scale: calc(1 + .045 * var(--recede, 0));
+    }
+}
+
+@media (min-width: 900px) and (min-height: 600px) {
+    .project-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        align-items: stretch;
+        margin-bottom: 1.5rem;
+    }
+
+    .project-cover {
+        aspect-ratio: auto;
+        min-height: clamp(16rem, 29vw, 25rem);
+        border-radius: calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px);
+        border: 0;
+        border-right: 1px solid var(--border);
+    }
+
+    .project-cover > img:only-child {
+        position: absolute;
+        inset: 0;
+    }
+
+    html.scroll-effects[data-motion="on"] .project-card:not(:has(.project-gallery[open])) {
+        position: sticky;
+        top: calc(var(--header-height) + 20px);
+    }
+
+    html.scroll-effects[data-motion="on"] .project-card:not(:focus-within) {
+        scale: calc(1 - var(--recede, 0) * .06);
+        translate: 0 calc(-14px * var(--recede, 0));
+        transform-origin: 50% 0;
+    }
+}
+
+html.scroll-effects[data-motion="on"] .timeline::after {
+    bottom: auto;
+    height: var(--timeline-length, 0px);
+    scale: 1 var(--timeline-progress, 0);
+}
+
+html.scroll-effects[data-motion="on"] .timeline-item:not([data-reached])::before {
+    background: var(--border);
+}
+
+html.scroll-effects[data-motion="on"] .timeline-item[data-reached]::before {
+    box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.project-dialog {
+    width: min(46rem, calc(100% - 1.25rem));
+    max-height: min(90dvh, 52rem);
+    margin: auto;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text);
+}
+
+.project-dialog::backdrop { background: #08080cda; }
+.project-dialog-panel {
+    max-height: min(90dvh, 52rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transform-origin: top left;
+}
+
+.project-dialog-header {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding: .75rem clamp(.8rem, 3vw, 1.4rem);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.project-dialog-header h2 { font-size: clamp(1.2rem, 3vw, 1.65rem); }
+.project-dialog-close { flex: none; font-size: 1.65rem; }
+.project-dialog-media { background: var(--bg); }
+.project-dialog-media img {
+    width: 100%;
+    max-height: 43dvh;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+}
+.project-dialog-media.illustration { background: var(--text); }
+.project-dialog-details { display: grid; gap: .9rem; padding: clamp(.9rem, 3vw, 1.4rem); }
+.project-dialog-details > p { color: var(--muted); }
+.project-dialog-role strong { display: block; margin-bottom: .15rem; color: var(--text); }
+.project-dialog-details video { width: 100%; height: auto; background: var(--bg); }

@@ -28,6 +28,7 @@
     </script>
     <link rel="stylesheet" href="style.css">
     <script src="src/motion.js" defer></script>
+    <script src="src/showcase.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -78,6 +79,7 @@
                     </div>
                 </div>
                 <figure class="portrait">
+                    <div class="portrait-rails" aria-hidden="true"><span></span><span></span><span></span></div>
                     <div class="portrait-frame">
                         <img src="img/portrait.webp" width="768" height="1024"
                             alt="Retrato de Vinicius Vieira da Costa" fetchpriority="high">
@@ -94,7 +96,8 @@
             </div>
             <div class="project-grid">
 <!-- projects:start -->
-                <article class="card project-card project-feature" id="catAssistCarousel" data-enter="rise" style="--i:0">
+                <span class="project-marker" aria-hidden="true"></span>
+                <article class="card project-card project-feature" id="catAssistCarousel" data-role="Desenvolvi a plataforma web e mobile e integrei a assistente Luna." data-video="img/Grav_ai.mp4">
                     <div class="project-cover">
                         <img src="img/chat.webp" width="731" height="527" alt="Atendimento da Luna na versão web do CAT-Assist" loading="lazy">
                     </div>
@@ -104,7 +107,7 @@
                         <p>O CAT 166 do SESI dependia de atendimento manual. Criei uma plataforma web e mobile com a assistente Luna para oferecer atendimento automatizado 24h.</p>
                         <ul class="tags" aria-label="Tecnologias e práticas"><li>React</li><li>React Native</li><li>Node.js</li><li>Firebase</li><li>Google API</li></ul>
                         <div class="project-links">
-                            <a href="https://github.com/vinioff/CAT-Assist-Web.git" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="Ver projeto CAT-Assist Web no GitHub">Ver projeto <span aria-hidden="true">↗</span></a>
+                            <a data-project-open href="https://github.com/vinioff/CAT-Assist-Web.git" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="Ver projeto CAT-Assist Web no GitHub">Ver projeto <span aria-hidden="true">↗</span></a>
                             <a href="https://github.com/vinioff/CAT-Assist-Mobile.git" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="Ver repositório mobile do CAT-Assist">Repositório mobile <span aria-hidden="true">↗</span></a>
                         </div>
                         <details class="project-gallery">
@@ -125,7 +128,8 @@
 </details>
                     </div>
                 </article>
-                <article class="card project-card project-feature" data-enter="rise" style="--i:1">
+                <span class="project-marker" aria-hidden="true"></span>
+                <article class="card project-card project-feature">
                     <div class="project-cover">
                         <img src="img/senai-site.webp" width="1440" height="900" alt="Página inicial da Faculdade SENAI São Caetano do Sul com acesso à pós-graduação e ao tour virtual." loading="lazy">
                     </div>
@@ -135,12 +139,13 @@
                         <p>Para quem quer conhecer a faculdade, o site reúne informações sobre a pós-graduação e apresenta os laboratórios e espaços do campus em um tour virtual de 360°.</p>
                         <ul class="tags" aria-label="Tecnologias e práticas"><li>WordPress</li><li>Elementor</li></ul>
                         <div class="project-links">
-                            <a href="https://faculdade.sn123.com.br/" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="Ver projeto Faculdade SENAI São Caetano do Sul">Ver projeto <span aria-hidden="true">↗</span></a>
+                            <a data-project-open href="https://faculdade.sn123.com.br/" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="Ver projeto Faculdade SENAI São Caetano do Sul">Ver projeto <span aria-hidden="true">↗</span></a>
                         </div>
                         
                     </div>
                 </article>
-                <article class="card project-card" data-enter="rise" style="--i:0">
+                <span class="project-marker" aria-hidden="true"></span>
+                <article class="card project-card" data-role="Conduzi a entrega do site, do design à hospedagem, incluindo banco de dados e backups.">
                     <div class="project-cover">
                         <img src="img/gbl-site.webp" width="1440" height="900" alt="Página inicial da GBL Elétrica com serviços de instalações e manutenção." loading="lazy">
                     </div>
@@ -150,12 +155,13 @@
                         <p>A empresa precisava apresentar seus serviços de manutenção e instalações elétricas online. Entreguei o site do design à hospedagem, com banco de dados, backups e adequação à LGPD.</p>
                         <ul class="tags" aria-label="Tecnologias e práticas"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Microsoft Clarity</li></ul>
                         <div class="project-links">
-                            <a href="https://gbl-app.com.br/" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="Ver projeto GBL Elétrica">Ver projeto <span aria-hidden="true">↗</span></a>
+                            <a data-project-open href="https://gbl-app.com.br/" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="Ver projeto GBL Elétrica">Ver projeto <span aria-hidden="true">↗</span></a>
                         </div>
                         
                     </div>
                 </article>
-                <article class="card project-card" data-enter="rise" style="--i:1">
+                <span class="project-marker" aria-hidden="true"></span>
+                <article class="card project-card" data-role="Desenvolvi o site, a galeria filtrável e o formulário integrado ao WhatsApp.">
                     <div class="project-cover">
                         <img src="img/febox-site.webp" width="1440" height="900" alt="Página inicial da Febox com sacada envidraçada e opções de orçamento." loading="lazy">
                     </div>
@@ -165,12 +171,13 @@
                         <p>Para divulgar os serviços da vidraçaria e facilitar pedidos de orçamento, criei um site com galeria filtrável, SEO e formulário integrado ao WhatsApp.</p>
                         <ul class="tags" aria-label="Tecnologias e práticas"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SEO</li><li>LGPD</li></ul>
                         <div class="project-links">
-                            <a href="https://feboxsvidro.com.br/" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="Ver projeto Febox Vidros">Ver projeto <span aria-hidden="true">↗</span></a>
+                            <a data-project-open href="https://feboxsvidro.com.br/" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="Ver projeto Febox Vidros">Ver projeto <span aria-hidden="true">↗</span></a>
                         </div>
                         
                     </div>
                 </article>
-                <article class="card project-card" data-enter="rise" style="--i:2">
+                <span class="project-marker" aria-hidden="true"></span>
+                <article class="card project-card" data-role="Implementei o catálogo dinâmico e o carrinho da loja acadêmica.">
                     <div class="project-cover illustration">
                         <img src="img/shark.webp" width="500" height="500" alt="Logotipo da loja SharksSports" loading="lazy">
                     </div>
@@ -180,12 +187,13 @@
                         <p>Para demonstrar o fluxo de uma loja virtual, criei um e-commerce fitness que simula a compra de suplementos e equipamentos com catálogo dinâmico e carrinho.</p>
                         <ul class="tags" aria-label="Tecnologias e práticas"><li>PHP</li><li>MySQL</li><li>JavaScript</li></ul>
                         <div class="project-links">
-                            <a href="https://github.com/vinioff/sharksports" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="Ver projeto SharksSports no GitHub">Ver projeto <span aria-hidden="true">↗</span></a>
+                            <a data-project-open href="https://github.com/vinioff/sharksports" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="Ver projeto SharksSports no GitHub">Ver projeto <span aria-hidden="true">↗</span></a>
                         </div>
                         
                     </div>
                 </article>
-                <article class="card project-card" data-enter="rise" style="--i:3">
+                <span class="project-marker" aria-hidden="true"></span>
+                <article class="card project-card" data-role="Automatizei a coleta de cotações e a atualização da planilha.">
                     <div class="project-cover illustration">
                         <img src="img/dinheiro.webp" width="980" height="980" alt="Ilustração de cédulas para o projeto Cotações" loading="lazy">
                     </div>
@@ -195,7 +203,7 @@
                         <p>Automatizei a coleta de câmbio e Bitcoin via API. A planilha mantém o histórico, atualiza as cotações com um clique e pode alimentar análises no Power BI.</p>
                         <ul class="tags" aria-label="Tecnologias e práticas"><li>Python</li><li>Pandas</li><li>Excel/VBA</li><li>Power BI</li></ul>
                         <div class="project-links">
-                            <a href="https://github.com/vinioff/BI---Cota-o" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="Ver projeto Cotações no GitHub">Ver projeto <span aria-hidden="true">↗</span></a>
+                            <a data-project-open href="https://github.com/vinioff/BI---Cota-o" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="Ver projeto Cotações no GitHub">Ver projeto <span aria-hidden="true">↗</span></a>
                         </div>
                         
                     </div>
@@ -329,8 +337,8 @@
         <section class="section shell" id="education" aria-labelledby="education-title" tabindex="-1">
             <div class="section-heading"><h2 id="education-title" data-enter="rise">Formação<span>.</span></h2></div>
             <div class="education-layout">
-                <ol class="timeline" data-enter="timeline" aria-label="Linha do tempo acadêmica">
-                    <li class="timeline-item" data-enter="milestone" style="--i:0">
+                <ol class="timeline" aria-label="Linha do tempo acadêmica">
+                    <li class="timeline-item">
                         <div>
                             <p class="timeline-date">Janeiro de 2025 – dezembro de 2026</p>
                             <h3>Análise e Desenvolvimento de Sistemas</h3>
@@ -338,14 +346,14 @@
                             <p class="period">Em andamento</p>
                         </div>
                     </li>
-                    <li class="timeline-item" data-enter="milestone" style="--i:1">
+                    <li class="timeline-item">
                         <div>
                             <p class="timeline-date">Dezembro de 2024</p>
                             <h3>Técnico em Análise e Desenvolvimento de Sistemas</h3>
                             <p class="institution"><img class="institution-logo" data-logo="SENAI" alt="" src="img/icon.png" width="444" height="113" loading="lazy">SENAI A. Jacob Lafer</p>
                         </div>
                     </li>
-                    <li class="timeline-item" data-enter="milestone" style="--i:2">
+                    <li class="timeline-item">
                         <div>
                             <p class="timeline-date">Dezembro de 2024</p>
                             <h3>Ensino Médio</h3>
@@ -446,6 +454,16 @@
             </div>
         </section>
     </main>
+
+    <dialog id="project-dialog" class="project-dialog" aria-labelledby="project-dialog-title">
+        <div class="project-dialog-panel">
+            <header class="project-dialog-header">
+                <h2 id="project-dialog-title"></h2>
+                <button class="project-dialog-close icon-button" type="button" aria-label="Fechar projeto" autofocus>×</button>
+            </header>
+            <div class="project-dialog-content"></div>
+        </div>
+    </dialog>
 
     <footer class="site-footer">
         <div class="shell footer-inner">

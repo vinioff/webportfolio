@@ -1,5 +1,28 @@
 # Animações
 
+## Segunda rodada
+
+| Interação | Comportamento | Referência |
+|---|---|---|
+| Projetos na rolagem | No desktop, cartões fixos por trechos mostram um projeto de cada vez. O anterior recua conforme o seguinte chega. Em telas estreitas, as capas e bordas respondem ao avanço com 12 px de sobreposição, dentro da folga abaixo dos controles. | [Cartões que empilham](https://naocodei.com/free-code/#j01) |
+| Detalhes do projeto | A janela nativa parte da posição da capa, mostra a descrição, o papel, a stack e a mídia já existente. Tem botão de fechar, Esc, navegação interna por Tab e foco devolvido ao link de origem. | [Janela que nasce do cartão](https://naocodei.com/free-code/#j22) |
+| Formação | A linha avança ou volta conforme os marcos cruzam a faixa de leitura da janela. A lista fica completa com movimento desligado. | [Linha do tempo](https://naocodei.com/free-code/#j07) |
+| Moldura do retrato | Três faixas se montam atrás da foto. A foto e o nome aparecem desde o primeiro quadro. | [Faixas que se montam](https://naocodei.com/free-code/#j06) |
+| Luz nos cartões | Um brilho vermelho acompanha o ponteiro em dispositivos com mouse. Toque e teclado têm as mesmas ações de projeto. | [Luz que segue o mouse](https://naocodei.com/free-code/#j12) |
+
+A seção usa a rolagem normal do navegador. O IntersectionObserver limita o trabalho às seções visíveis, e o requestAnimationFrame agrupa as atualizações. O modo desligado conserva a janela acessível e desativa o empilhamento, a luz e o avanço da linha. As demonstrações foram usadas como referência visual para uma implementação própria.
+
+[Percurso desktop](evidencias/showcase-desktop.webm) · [Percurso mobile](evidencias/showcase-mobile.webm). Para repetir os testes, rode `node qa/showcase.cjs` com Playwright instalado e o preview ativo. Acrescente `--record` para gerar os percursos.
+
+Lighthouse 13.9.1, mesmo Chromium e perfis locais, base `fc7dcfa` em checkout temporário e candidato no preview.
+
+| Perfil | LCP antes → depois | CLS antes → depois | Performance antes → depois |
+|---|---:|---:|---:|
+| Mobile | 2,333 → 2,340 s | 0 → 0 | 97 → 98 |
+| Desktop | 0,545 → 0,549 s | 0 → 0 | 100 → 100 |
+
+Acessibilidade, boas práticas e SEO ficaram em 100 nos dois perfis. Os testes de 390 e 1440 px verificaram ida e volta, teclado, toque, foco, links de saída e preferência após recarga. No projeto da Faculdade SENAI, o papel está indicado como ainda sem detalhes no portfólio.
+
 ## Diagnóstico antes da alteração
 
 Base: commit `4acfd16`. Os efeitos existiam em `style.css:637–672`: quatro `@keyframes`, transições de hover e a classe `.revealing`. O IntersectionObserver em `script.js:77–92` aplicava essa classe e deixava de observar cada alvo.
@@ -8,7 +31,7 @@ Base: commit `4acfd16`. Os efeitos existiam em `style.css:637–672`: quatro `@k
 - **Classes e compatibilidade**. O Playwright observou `.motion-ready` e `.revealing`. O código usava IntersectionObserver, sem `animation-timeline: view()`. As entradas também estavam fora da consulta de hover.
 - **Visibilidade**. As entradas começavam com opacidade entre .72 e 1. A foto era estática e as linhas do nome deslocavam 12 px. Os estados eram distintos, mas breves e sutis. A imagem do retrato foi identificada como o LCP em 1440 px, por isso ela deve permanecer opaca durante o novo efeito.
 
-## Efeitos atuais
+## Efeitos da primeira rodada
 
 As demonstrações são referências visuais. A vitrine consultada não declara licença para reutilizar código. A implementação do portfólio é própria e usa `translate`, `scale`, `transform` e opacidade, sem efeitos contínuos.
 

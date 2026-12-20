@@ -10,9 +10,10 @@ function escape(value) {
     return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
         .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 }
-function card(project, index) {
-    const { featured, category, year, title, tags, description, links } = project;
-    return `                <article class="card project-card${featured ? ' project-feature' : ''}"${project.gallery ? ' id="catAssistCarousel"' : ''} data-enter="rise" style="--i:${featured ? index : index - 2}">
+function card(project) {
+    const { featured, category, year, title, tags, description, links, role, video } = project;
+    return `                <span class="project-marker" aria-hidden="true"></span>
+                <article class="card project-card${featured ? ' project-feature' : ''}"${project.gallery ? ' id="catAssistCarousel"' : ''}${role ? ` data-role="${escape(role)}"` : ''}${video ? ` data-video="img/${escape(video)}"` : ''}>
                     <div class="project-cover${project.illustration ? ' illustration' : ''}">
                         <img src="img/${escape(project.cover)}" width="${project.width}" height="${project.height}" alt="${escape(project.alt)}" loading="lazy">
                     </div>
@@ -22,7 +23,7 @@ function card(project, index) {
                         <p>${escape(description)}</p>
                         <ul class="tags" aria-label="Tecnologias e práticas">${tags.map(tag => `<li>${escape(tag)}</li>`).join('')}</ul>
                         <div class="project-links">
-                            ${links.map(link => `<a href="${escape(link.href)}" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="${escape(link.name)}">${escape(link.label)} <span aria-hidden="true">↗</span></a>`).join('\n                            ')}
+                            ${links.map((link, index) => `<a${index === 0 ? ' data-project-open' : ''} href="${escape(link.href)}" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="${escape(link.name)}">${escape(link.label)} <span aria-hidden="true">↗</span></a>`).join('\n                            ')}
                         </div>
                         ${project.gallery ? gallery : ''}
                     </div>

@@ -14,10 +14,20 @@
     <link rel="canonical" href="https://vinioff.github.io/webportfolio/">
     <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAACXBIWXMAAAsTAAALEwEAmpwYAAADzUlEQVR4nO2Zd0gWcRzGH7VhexvtMhvQHjQIGlTSppLKaCANoyENo0WL9jAqqayopE0lLVpSUVZIw0iobGJSSdqWbE9+8LxwxH3vvbv33tf3Dz9wIPc833Hv6/3u970XKKQQn3IFwF83Rz6Ang7WVLnyTdRNsZL0mYmE6jjl4IWoXGZqZlpJuopBmwW9IoDvAH4CCHHgIioD+MFD/a3HFva0wkriFgx6A6Co4DlNz0R4ziQ333ARALn0NLOa/B4Dewv6SOrqfvKUq8w1QtD7UM+wk3w+g/cIeinenH8A1IV9agH4DeAzgNKCZy97mWenQCibzGfTehxkgVmwz2zmOCDoJQF8oifMbpHrTDBU0AdQv2O3AIB05ugv6MOop3pQA1OZ5JigFwPwlp4mNvI3Zux7AMUFz3F6YuABIVxiv3PJ1WM7Cy2xkX8pY7cJenkA3wD8AlAVHnKexcYKejfqTwEEWMz9mLFdBX0c9WQ4wBgmuyDogQBe0tPOQt72jMkGECR4LtITBQcoC+ALl8gagmcdC663kHcDY+IEvRr/pb4CKAeHOMqi0wS9LfVXBp/u/99iNmPaCJ7p1JPgIEOY9IaB5xE93U3k60HvEwPPTXoi4CDBAD4ycQPBs5j6DhP5dtKrYvSoz4dxHoAScJjdLL5A0MOo5/HCJdTz4gO9jQTPQuqJ8AK9mPyBgec2PQMNPIPoSTPw3KcnHF5AbaVzWKCl4JlJ/ZBBnsP0xAp6K+qvWdMrbGKR1YJe3c2SWUazlNcUcqxhjXh4kU4s8pxLqB6X6Rmlo42mdkmIDQCQRU9HB/vWLZTJQp0FzwTqZ3S0s9SihdjO1LNsbHcss5LFEgS9gmae1270qvCcmssrCbEJzL0cPqA5i73jNl6Pk/SoWdzFZJ47IcSodwNv6GkKH3GXBfsK+nDqahZ3cY3nIoWYftTV0usz5rHoPjfjqWuer60Zm6W5fD9zzoUPqWNinnc1NofNmb3wevAxqSb/VdI1c7k6p0ekE3O5XWJM3Lyued7s4jAFBYB2npeW062aCzFarh2by+2SzCbHC3oXzYVID9Bo6udQgESxCTVb6xHIV6opBlsaR+dyb87zRrjbZPqUJH6iM2zExjL2CPyACDZzy0ZsGmMHww8I1szzDS3EaUdjx+dyuySyqUUWYlwvK3bBjwhnUw8txGQwxskfVD0mSDPPtzbhb0NvrjfncrvEs7m1Jrxx9G6EH9JR81JaeviB2gt6O8APCdDM82prItHVl3O5XZab/NFfHcvgx4RqbnqjI6cgBqhCCoF1/gErf1+7KwH2bgAAAABJRU5ErkJggg==">
     <title>Vinicius Vieira | Desenvolvedor Full-Stack &amp; BI</title>
-    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script>
         {
             const root = document.documentElement;
+            if (location.protocol === 'file:') {
+                root.classList.add('file-preview');
+            } else {
+                const font = document.createElement('link');
+                font.rel = 'preload';
+                font.href = 'assets/fonts/inter-latin.woff2';
+                font.as = 'font';
+                font.type = 'font/woff2';
+                font.crossOrigin = 'anonymous';
+                document.head.append(font);
+            }
             const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
             root.classList.add('js');
             root.dataset.motion = reduced ? 'off' : 'on';
@@ -26,8 +36,9 @@
     </script>
     <link rel="stylesheet" href="style.css">
     <script src="src/motion.js" defer></script>
-    <script type="module" src="src/showcase.js"></script>
-    <script type="module" src="src/experience.js"></script>
+    <script src="src/detail-dialog.js" defer></script>
+    <script src="src/showcase.js" defer></script>
+    <script src="src/experience.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>

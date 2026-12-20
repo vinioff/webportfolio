@@ -1,5 +1,3 @@
-import { createDetailDialog } from './detail-dialog.js';
-
 (() => {
     const root = document.documentElement;
     const header = document.querySelector('.site-header');

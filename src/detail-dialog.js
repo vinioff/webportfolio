@@ -1,4 +1,4 @@
-export function createDetailDialog(dialog, onClose = () => {}) {
+function createDetailDialog(dialog, onClose = () => {}) {
     if (typeof dialog.showModal !== 'function') return null;
 
     const panel = dialog.querySelector('.detail-panel');

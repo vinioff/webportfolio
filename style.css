@@ -34,6 +34,8 @@
     scrollbar-color: var(--border) var(--bg);
 }
 
+:root.file-preview { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
@@ -660,7 +662,46 @@ body:not(.menu-ready) .site-header { position: static; }
     .contact-layout { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
 }
 
-@media (min-width: 1050px) {
+@supports (grid-template-rows: subgrid) {
+    @media (min-width: 768px) {
+        .experience-card {
+            display: grid;
+            grid-row: span 6;
+            grid-template-rows: subgrid;
+            align-items: start;
+            justify-items: start;
+            row-gap: .8rem;
+        }
+
+        .experience-header {
+            grid-row: 1 / span 2;
+            grid-template-rows: subgrid;
+            align-items: start;
+            row-gap: .2rem;
+        }
+
+        .experience-header > div { display: contents; }
+        .experience-header img { grid-area: 1 / 1 / span 2; }
+        .experience-header .organization { grid-area: 1 / 2; }
+        .experience-header h3 { grid-area: 2 / 2; }
+        .experience-header-text .organization { grid-area: 1 / 1; }
+        .experience-header-text h3 { grid-area: 2 / 1; }
+        .experience-card > .period { grid-row: 3; }
+        .experience-card > .experience-points { grid-row: 4; }
+        .experience-card > .tags { grid-row: 5; margin-top: 0; }
+        .experience-card > .experience-action { grid-row: 6; align-self: end; }
+    }
+}
+
+@media (768px <= width < 900px) {
+    .experience-card:last-child {
+        grid-column: 1 / -1;
+        width: calc((100% - 1.2rem) / 2);
+        justify-self: center;
+    }
+}
+
+@media (min-width: 900px) {
     .experience-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -759,7 +800,7 @@ html.js[data-motion="on"] .section-heading h2.is-in span {
     .experience-grid { --row-items: 2; }
 }
 
-@media (min-width: 1050px) {
+@media (min-width: 900px) {
     .experience-grid { --row-items: 3; }
 }
 

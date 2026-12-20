@@ -11,7 +11,7 @@ function escape(value) {
         .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 }
 function card(project) {
-    const { featured, category, year, title, tags, description, links, role, video } = project;
+    const { featured, category, year, title, tags, description, links, role, video, results } = project;
     return `                <span class="project-marker" aria-hidden="true"></span>
                 <article class="card project-card${featured ? ' project-feature' : ''}"${project.gallery ? ' id="catAssistCarousel"' : ''}${role ? ` data-role="${escape(role)}"` : ''}${video ? ` data-video="img/${escape(video)}"` : ''}>
                     <div class="project-cover${project.illustration ? ' illustration' : ''}">
@@ -25,7 +25,12 @@ function card(project) {
                         <div class="project-links">
                             ${links.map((link, index) => `<a${index === 0 ? ' data-project-open' : ''} href="${escape(link.href)}" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="${escape(link.name)}">${escape(link.label)} <span aria-hidden="true">↗</span></a>`).join('\n                            ')}
                         </div>
-                        ${project.gallery ? gallery : ''}
+                        ${project.gallery ? gallery : ''}${results ? `\n                        <template class="project-results">
+                            <section class="project-dialog-results">
+                                <h3>Resultados</h3>
+                                <ul class="experience-points">${results.map(({ value, detail }) => `<li><strong>${escape(value)}</strong>${detail ? ` ${escape(detail)}` : '.'}</li>`).join('')}</ul>
+                            </section>
+                        </template>` : ''}
                     </div>
                 </article>`;
 }
@@ -44,10 +49,6 @@ function experiencePoints(items, counters = false) {
 function experience(item, index) {
     const { company, position, period, current, logo, summary, role, deliveries, results, badges, technologies } = item;
     const tags = list => `<ul class="tags" aria-label="Tecnologias">${list.map(tag => `<li>${escape(tag)}</li>`).join('')}</ul>`;
-    const links = (item.projects || []).map(title => {
-        const project = projects.find(project => project.title === title);
-        return `<a class="gallery-animation" href="${escape(project.links[0].href)}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">${escape(title)} <span aria-hidden="true">↗</span></a>`;
-    }).join('');
     return `                <article class="card experience-card" data-enter="rise" style="--i:${index}">
                     <header class="experience-header${logo ? '' : ' experience-header-text'}">
                         ${logo ? `<img src="img/${escape(logo)}" width="48" height="48" alt="" loading="lazy">\n                        ` : ''}<div><p class="organization">${escape(company)}</p><h3>${escape(position)}</h3></div>
@@ -62,7 +63,7 @@ function experience(item, index) {
                             <section><h3>Meu papel</h3><p>${escape(role)}</p></section>
                             <section><h3>O que entreguei</h3><ul class="experience-points">${experiencePoints(deliveries)}</ul></section>
                             <section><h3>Resultados</h3><ul class="experience-points">${experiencePoints(results)}</ul></section>
-                            <section><h3>Tecnologias</h3>${tags(technologies)}</section>${links ? `\n                            <div class="experience-links">${links}</div>` : ''}
+                            <section><h3>Tecnologias</h3>${tags(technologies)}</section>
                         </div>
                     </template>
                 </article>`;

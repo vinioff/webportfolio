@@ -80,7 +80,8 @@
                 <figure class="portrait">
                     <div class="portrait-rails" aria-hidden="true"><span></span><span></span><span></span></div>
                     <div class="portrait-frame">
-                        <img src="img/portrait.webp" width="768" height="1024"
+                        <img src="img/portrait.webp" srcset="img/portrait-480.webp 480w, img/portrait-640.webp 640w, img/portrait.webp 768w"
+                            sizes="(min-width: 768px) 368px, (min-width: 450px) 320px, 75vw" width="768" height="1024"
                             alt="Retrato de Vinicius Vieira da Costa" fetchpriority="high">
                     </div>
                     <figcaption class="portrait-status"><span aria-hidden="true"></span> Disponível</figcaption>
@@ -160,19 +161,25 @@
                     </div>
                 </article>
                 <span class="project-marker" aria-hidden="true"></span>
-                <article class="card project-card" data-role="Desenvolvi o site, a galeria filtrável e o formulário integrado ao WhatsApp.">
+                <article class="card project-card" data-role="Desenvolvi o site e gerenciei o tráfego pago. Apliquei SEO técnico, acompanhei Core Web Vitals e usei Microsoft Clarity para monitorar a navegação.">
                     <div class="project-cover">
                         <img src="img/febox-site.webp" width="1440" height="900" alt="Página inicial da Febox com sacada envidraçada e opções de orçamento." loading="lazy">
                     </div>
                     <div class="project-content">
-                        <p class="project-type">Site institucional <span>2026</span></p>
+                        <p class="project-type">Site institucional &amp; tráfego pago <span>2026</span></p>
                         <h3>Febox Vidros</h3>
-                        <p>Para divulgar os serviços da vidraçaria e facilitar pedidos de orçamento, criei um site com galeria filtrável, SEO e formulário integrado ao WhatsApp.</p>
-                        <ul class="tags" aria-label="Tecnologias e práticas"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SEO</li><li>LGPD</li></ul>
+                        <p>Substituí um site WordPress lento por um site desenvolvido a código, com galeria filtrável e formulário integrado ao WhatsApp. Também gerenciei campanhas de busca no Google Ads.</p>
+                        <ul class="tags" aria-label="Tecnologias e práticas"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SEO técnico</li><li>Core Web Vitals</li><li>Google Ads</li><li>Microsoft Clarity</li><li>Hospedagem</li><li>Domínio</li><li>LGPD</li></ul>
                         <div class="project-links">
                             <a data-project-open href="https://feboxsvidro.com.br/" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer" aria-label="Ver projeto Febox Vidros">Ver projeto <span aria-hidden="true">↗</span></a>
                         </div>
                         
+                        <template class="project-results">
+                            <section class="project-dialog-results">
+                                <h3>Resultados</h3>
+                                <ul class="experience-points"><li><strong>100 em SEO, Desempenho e Acessibilidade</strong> no mobile e no desktop.</li><li><strong>Mais de 700 acessos</strong> em um único dia.</li><li><strong>Dois leads</strong> em uma semana.</li><li><strong>Contrato médio de R$ 15 mil</strong>.</li></ul>
+                            </section>
+                        </template>
                     </div>
                 </article>
                 <span class="project-marker" aria-hidden="true"></span>
@@ -279,25 +286,6 @@
                             <section><h3>O que entreguei</h3><ul class="experience-points"><li>Tratei dados de Excel e CSV com Python, Pandas, NumPy e SQL. Modelei painéis no Power BI com DAX, georreferenciamento e KPIs de ticket médio, sazonalidade, desempenho das lojas e conversão.</li><li>Automatizei relatórios com Power Query, Excel avançado, VBA, macros e Python.</li><li>Organizei contratos e distratos e documentei processos e fluxos de ETL. Tive contato com ITSM, ServiceNow e Databricks no apoio à investigação de incidentes.</li></ul></section>
                             <section><h3>Resultados</h3><ul class="experience-points"><li>Reduzi em <strong>50%</strong> o tempo de manipulação manual e aumentei em <strong>60%</strong> a confiabilidade das informações.</li><li>Passei a gerar relatórios em <strong>minutos, em vez de horas</strong>.</li></ul></section>
                             <section><h3>Tecnologias</h3><ul class="tags" aria-label="Tecnologias"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>SQL</li><li>Python</li><li>Excel/VBA</li><li>ETL</li><li>Georreferenciamento</li></ul></section>
-                        </div>
-                    </template>
-                </article>
-                <article class="card experience-card" data-enter="rise" style="--i:3">
-                    <header class="experience-header experience-header-text">
-                        <div><p class="organization">Trabalhos Autônomos</p><h3>Desenvolvedor Web &amp; Gestor de Tráfego Pago</h3></div>
-                    </header>
-                    <p class="period period-current">2026 – Atual</p>
-                    <ul class="experience-points"><li>Desenvolvi o site da GBL Elétrica do zero. Nota <strong>100 em SEO e Performance</strong>.</li><li>Recriei o site da Febox Vidros. Nota <strong>100 em SEO, Desempenho e Acessibilidade</strong>.</li><li>Gerenciei campanhas de busca no Google Ads.</li><li>Na Febox, registrei <strong>mais de 700 acessos em um único dia</strong> e <strong>dois leads em uma semana</strong>, com <strong>contrato médio de R$ 15 mil</strong>.</li></ul>
-                    <ul class="tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SEO técnico</li><li>Google Ads</li></ul>
-                    <button class="experience-action" type="button" aria-label="Ver experiência: Desenvolvedor Web &amp; Gestor de Tráfego Pago — Trabalhos Autônomos" aria-haspopup="dialog" hidden>Ver experiência <span aria-hidden="true">↗</span></button>
-                    <template>
-                        <div class="detail-content">
-                            <p class="experience-meta">Desenvolvedor Web &amp; Gestor de Tráfego Pago · 2026 – Atual</p>
-                            <section><h3>Meu papel</h3><p>Desenvolvo sites sob medida e gerencio tráfego pago na busca para clientes.</p></section>
-                            <section><h3>O que entreguei</h3><ul class="experience-points"><li>Na GBL Elétrica, fiz design, codificação, hospedagem, domínio, manutenção, SEO, adequação à LGPD e backups. Continuei evoluindo o site conforme a demanda do cliente.</li><li>Na Febox Vidros, substituí um site WordPress lento por um site desenvolvido a código, com galeria filtrável e formulário integrado ao WhatsApp.</li><li>Gerenciei campanhas de busca com Google Ads.</li></ul></section>
-                            <section><h3>Resultados</h3><ul class="experience-points"><li>Na GBL Elétrica, obtive nota <strong>100 em SEO e Performance</strong>.</li><li>Na Febox Vidros, obtive nota <strong>100 em SEO, Desempenho e Acessibilidade no mobile e desktop</strong>.</li><li>Na Febox, registrei <strong>mais de 700 acessos em um único dia</strong> e <strong>dois leads em uma semana</strong>, com <strong>contrato médio de R$ 15 mil</strong>.</li></ul></section>
-                            <section><h3>Tecnologias</h3><ul class="tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SEO técnico</li><li>Core Web Vitals</li><li>Google Ads</li><li>Microsoft Clarity</li><li>Hospedagem</li><li>Domínio</li></ul></section>
-                            <div class="experience-links"><a class="gallery-animation" href="https://gbl-app.com.br/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">GBL Elétrica <span aria-hidden="true">↗</span></a><a class="gallery-animation" href="https://feboxsvidro.com.br/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Febox Vidros <span aria-hidden="true">↗</span></a></div>
                         </div>
                     </template>
                 </article>

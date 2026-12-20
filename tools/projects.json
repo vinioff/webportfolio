@@ -84,14 +84,19 @@
     {
       "title": "Febox Vidros",
       "featured": false,
-      "category": "Site institucional",
+      "category": "Site institucional & tráfego pago",
       "year": "2026",
-      "description": "Para divulgar os serviços da vidraçaria e facilitar pedidos de orçamento, criei um site com galeria filtrável, SEO e formulário integrado ao WhatsApp.",
+      "description": "Substituí um site WordPress lento por um site desenvolvido a código, com galeria filtrável e formulário integrado ao WhatsApp. Também gerenciei campanhas de busca no Google Ads.",
       "tags": [
         "HTML",
         "CSS",
         "JavaScript",
-        "SEO",
+        "SEO técnico",
+        "Core Web Vitals",
+        "Google Ads",
+        "Microsoft Clarity",
+        "Hospedagem",
+        "Domínio",
         "LGPD"
       ],
       "cover": "febox-site.webp",
@@ -106,7 +111,24 @@
           "name": "Ver projeto Febox Vidros"
         }
       ],
-      "role": "Desenvolvi o site, a galeria filtrável e o formulário integrado ao WhatsApp."
+      "role": "Desenvolvi o site e gerenciei o tráfego pago. Apliquei SEO técnico, acompanhei Core Web Vitals e usei Microsoft Clarity para monitorar a navegação.",
+      "results": [
+        {
+          "value": "100 em SEO, Desempenho e Acessibilidade",
+          "detail": "no mobile e no desktop."
+        },
+        {
+          "value": "Mais de 700 acessos",
+          "detail": "em um único dia."
+        },
+        {
+          "value": "Dois leads",
+          "detail": "em uma semana."
+        },
+        {
+          "value": "Contrato médio de R$ 15 mil"
+        }
+      ]
     },
     {
       "title": "SharksSports",

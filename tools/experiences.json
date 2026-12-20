@@ -73,31 +73,5 @@
     ],
     "badges": ["Power BI", "DAX", "Power Query", "SQL", "Python", "Excel/VBA"],
     "technologies": ["Power BI", "DAX", "Power Query", "SQL", "Python", "Excel/VBA", "ETL", "Georreferenciamento"]
-  },
-  {
-    "company": "Trabalhos Autônomos",
-    "position": "Desenvolvedor Web & Gestor de Tráfego Pago",
-    "period": "2026 – Atual",
-    "current": true,
-    "summary": [
-      "Desenvolvi o site da GBL Elétrica do zero. Nota **100 em SEO e Performance**.",
-      "Recriei o site da Febox Vidros. Nota **100 em SEO, Desempenho e Acessibilidade**.",
-      "Gerenciei campanhas de busca no Google Ads.",
-      "Na Febox, registrei **mais de 700 acessos em um único dia** e **dois leads em uma semana**, com **contrato médio de R$ 15 mil**."
-    ],
-    "role": "Desenvolvo sites sob medida e gerencio tráfego pago na busca para clientes.",
-    "deliveries": [
-      "Na GBL Elétrica, fiz design, codificação, hospedagem, domínio, manutenção, SEO, adequação à LGPD e backups. Continuei evoluindo o site conforme a demanda do cliente.",
-      "Na Febox Vidros, substituí um site WordPress lento por um site desenvolvido a código, com galeria filtrável e formulário integrado ao WhatsApp.",
-      "Gerenciei campanhas de busca com Google Ads."
-    ],
-    "results": [
-      "Na GBL Elétrica, obtive nota **100 em SEO e Performance**.",
-      "Na Febox Vidros, obtive nota **100 em SEO, Desempenho e Acessibilidade no mobile e desktop**.",
-      "Na Febox, registrei **mais de 700 acessos em um único dia** e **dois leads em uma semana**, com **contrato médio de R$ 15 mil**."
-    ],
-    "badges": ["HTML", "CSS", "JavaScript", "SEO técnico", "Google Ads"],
-    "technologies": ["HTML", "CSS", "JavaScript", "SEO técnico", "Core Web Vitals", "Google Ads", "Microsoft Clarity", "Hospedagem", "Domínio"],
-    "projects": ["GBL Elétrica", "Febox Vidros"]
   }
 ]

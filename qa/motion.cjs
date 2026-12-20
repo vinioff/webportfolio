@@ -3,8 +3,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const url = process.env.PORTFOLIO_URL || 'http://127.0.0.1:4173/';
 const widths = [1440, 390];
-const companies = ['RVInfo', 'Labelt Instrumentação Ltda', 'RC Promoções e Marketing (RNPC)', 'Trabalhos Autônomos'];
-const results = ['60 sites', '24 horas', '50%', 'contrato médio de R$ 15 mil'];
+const companies = ['RVInfo', 'Labelt Instrumentação Ltda', 'RC Promoções e Marketing (RNPC)'];
+const results = ['60 sites', '24 horas', '50%'];
 
 async function assertDialog(page, button, heading, mobile) {
     if (mobile) await button.tap();
@@ -42,11 +42,11 @@ async function assertCover(page, width) {
         window.scrollBy({ top: el.previousElementSibling.getBoundingClientRect().top - top, behavior: 'instant' });
     });
     if (width === 1440) await cover.hover();
-    await card.screenshot({ path: `evidencias/cat-assist-fechada-${width}.png` });
+    if (process.argv.includes('--capture')) await card.screenshot({ path: `evidencias/cat-assist-fechada-${width}.png` });
     await card.locator('summary').click();
     assert.deepEqual(await properties(), closed);
     await card.locator('.gallery-grid img').first().evaluate(img => img.decode());
-    await card.screenshot({ path: `evidencias/cat-assist-aberta-${width}.png` });
+    if (process.argv.includes('--capture')) await card.screenshot({ path: `evidencias/cat-assist-aberta-${width}.png` });
     await card.locator('summary').click();
     assert.deepEqual(await properties(), closed);
 }
@@ -63,7 +63,7 @@ async function verify(browser, width, mode) {
     page.on('response', res => { if (res.url().startsWith(url) && res.status() >= 400) errors.push(res.url()); });
     await page.addInitScript(() => localStorage.setItem('motion', 'off'));
     if (mode === 'slow') {
-        await page.route('**/img/portrait.webp', async route => {
+        await page.route(/\/img\/portrait(?:-\d+)?\.webp$/, async route => {
             await new Promise(resolve => setTimeout(resolve, 3600));
             await route.continue();
         });
@@ -96,7 +96,7 @@ async function verify(browser, width, mode) {
 
     const cards = page.locator('.experience-card');
     assert.deepEqual(await cards.locator('.organization').allTextContents(), companies);
-    assert.equal(await page.locator('.experience-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), mobile ? 1 : 4);
+    assert.equal(await page.locator('.experience-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), mobile ? 1 : 3);
     for (let i = 0; i < companies.length; i++) {
         const button = cards.nth(i).getByRole('button', { name: /^Ver experiência:/ });
         assert.equal(await cards.nth(i).evaluate(el => el.querySelector('.experience-points').children.length), 4);
@@ -105,10 +105,6 @@ async function verify(browser, width, mode) {
             assert.ok(await dialog.getByRole('heading', { name: label, exact: true }).isVisible());
         }
         assert.ok((await dialog.innerText()).includes(results[i]));
-        if (i === 3) {
-            assert.equal(await dialog.getByRole('link', { name: 'GBL Elétrica' }).getAttribute('href'), 'https://gbl-app.com.br/');
-            assert.equal(await dialog.getByRole('link', { name: 'Febox Vidros' }).getAttribute('href'), 'https://feboxsvidro.com.br/');
-        }
         if (mobile) {
             const panel = dialog.locator('.detail-panel');
             assert.ok(await panel.evaluate(el => el.scrollHeight > el.clientHeight));
@@ -135,17 +131,26 @@ async function verify(browser, width, mode) {
     for (const [index, heading, href] of [
         [0, 'CAT-Assist', 'https://github.com/vinioff/CAT-Assist-Web.git'],
         [2, 'GBL Elétrica', 'https://gbl-app.com.br/'],
+        [3, 'Febox Vidros', 'https://feboxsvidro.com.br/'],
     ]) {
         const link = page.locator('.project-card').nth(index).locator('[data-project-open]');
         const { dialog, close } = await assertDialog(page, link, heading, mobile);
         assert.equal(await dialog.locator('.project-dialog-media img').evaluate(el => getComputedStyle(el).objectFit), 'contain');
         assert.equal(await dialog.locator('.project-links a').first().getAttribute('href'), href);
+        if (heading === 'Febox Vidros') {
+            assert.ok(await dialog.getByRole('heading', { name: 'Resultados' }).isVisible());
+            const text = await dialog.locator('.project-dialog-results').innerText();
+            for (const metric of ['100 em SEO, Desempenho e Acessibilidade', '700 acessos em um único dia',
+                'Dois leads em uma semana', 'Contrato médio de R$ 15 mil']) {
+                assert.ok(text.replace(/\s+/g, ' ').includes(metric), metric);
+            }
+        }
         if (mode !== 'fast') assert.equal(await dialog.evaluate(el => el.getAnimations({ subtree: true }).length), 0);
         await close();
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
     assert.deepEqual(errors, []);
-    console.log(`${width}px ${mode} (${Math.round(measured)} ms): quatro experiências, dois projetos, foco e enquadramento OK`);
+    console.log(`${width}px ${mode} (${Math.round(measured)} ms): três experiências, três projetos, foco e enquadramento OK`);
     await context.close();
 }
 

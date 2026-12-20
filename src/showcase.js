@@ -31,6 +31,7 @@ import { createDetailDialog } from './detail-dialog.js';
                     ? clamp((top + 140 - positions[index + 1]) / 140)
                     : 0;
                 card.style.setProperty('--recede', takeover.toFixed(3));
+                card.style.setProperty('--arrival', clamp((top + 80 - positions[index]) / 200).toFixed(3));
                 card.toggleAttribute('data-highlighted', index === active);
             });
         }
@@ -108,8 +109,10 @@ import { createDetailDialog } from './detail-dialog.js';
         primary.setAttribute('aria-describedby', 'new-tab');
         primary.title = 'Abre em nova aba';
         primary.removeAttribute('data-project-open');
-        details.append(card.querySelector('.project-content > p:not(.project-type)').cloneNode(true),
-            role, stackLabel, stack, links);
+        details.append(card.querySelector('.project-content > p:not(.project-type)').cloneNode(true), role);
+        const results = card.querySelector('.project-results');
+        if (results) details.append(results.content.cloneNode(true));
+        details.append(stackLabel, stack, links);
 
         const gallery = card.querySelector('.project-gallery');
         if (gallery) {

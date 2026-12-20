@@ -564,7 +564,7 @@ body:not(.menu-ready) .site-header { position: static; }
 .timeline-item .timeline-date { color: var(--accent-text); font-size: .8rem; font-weight: 650; }
 .timeline-item .period { margin-top: .45rem; }
 
-.credentials { --credential-logo-width: 48px; }
+.credentials { --credential-logo-width: 64px; }
 .credentials ul { margin-top: .5rem; list-style: none; }
 .credentials li + li { border-top: 1px solid var(--border); }
 
@@ -584,6 +584,10 @@ body:not(.menu-ready) .site-header { position: static; }
 .credential-logo { width: 100%; height: auto; }
 .credential-label { grid-column: 2; }
 .credentials a > span:last-child { color: var(--accent-text); }
+
+@media (width < 768px) {
+    .credential-logo[data-logo="AWS Academy"] { max-width: 48px; }
+}
 
 @media (min-width: 768px) {
     .credentials { --credential-logo-width: 56px; }

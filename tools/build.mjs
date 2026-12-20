@@ -1,4 +1,3 @@
-// Render project data at build time so every card also works without JavaScript.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { logos } from '../src/data/logos.ts';
 
@@ -6,6 +5,7 @@ const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const { projects } = JSON.parse(read('./projects.json'));
 const gallery = read('./cat-gallery.html').trim();
 const certifications = JSON.parse(read('./certifications.json'));
+const experiences = JSON.parse(read('./experiences.json'));
 function escape(value) {
     return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
         .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -27,6 +27,44 @@ function card(project) {
                         </div>
                         ${project.gallery ? gallery : ''}
                     </div>
+                </article>`;
+}
+function experiencePoints(items, counters = false) {
+    return items.map(item => {
+        const formatted = escape(item).replace(/\*\*(.+?)\*\*/g, (_, value) => {
+            const percent = counters && /^(\d+)%$/.exec(value);
+            return percent
+                ? `<strong><span class="sr-only">${value}</span><span class="motion-count" data-enter="count" data-count="${percent[1]}" aria-hidden="true"><span>${value}</span></span></strong>`
+                : `<strong>${value}</strong>`;
+        });
+        return `<li>${formatted}</li>`;
+    }).join('');
+}
+
+function experience(item, index) {
+    const { company, position, period, current, logo, summary, role, deliveries, results, badges, technologies } = item;
+    const tags = list => `<ul class="tags" aria-label="Tecnologias">${list.map(tag => `<li>${escape(tag)}</li>`).join('')}</ul>`;
+    const links = (item.projects || []).map(title => {
+        const project = projects.find(project => project.title === title);
+        return `<a class="gallery-animation" href="${escape(project.links[0].href)}" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">${escape(title)} <span aria-hidden="true">↗</span></a>`;
+    }).join('');
+    return `                <article class="card experience-card" data-enter="rise" style="--i:${index}">
+                    <header class="experience-header${logo ? '' : ' experience-header-text'}">
+                        ${logo ? `<img src="img/${escape(logo)}" width="48" height="48" alt="" loading="lazy">\n                        ` : ''}<div><p class="organization">${escape(company)}</p><h3>${escape(position)}</h3></div>
+                    </header>
+                    <p class="period${current ? ' period-current' : ''}">${escape(period)}</p>
+                    <ul class="experience-points">${experiencePoints(summary, item.counters)}</ul>
+                    ${tags(badges)}
+                    <button class="experience-action" type="button" aria-label="Ver experiência: ${escape(position)} — ${escape(company)}" aria-haspopup="dialog" hidden>Ver experiência <span aria-hidden="true">↗</span></button>
+                    <template>
+                        <div class="detail-content">
+                            <p class="experience-meta">${escape(position)} · ${escape(period)}</p>
+                            <section><h3>Meu papel</h3><p>${escape(role)}</p></section>
+                            <section><h3>O que entreguei</h3><ul class="experience-points">${experiencePoints(deliveries)}</ul></section>
+                            <section><h3>Resultados</h3><ul class="experience-points">${experiencePoints(results)}</ul></section>
+                            <section><h3>Tecnologias</h3>${tags(technologies)}</section>${links ? `\n                            <div class="experience-links">${links}</div>` : ''}
+                        </div>
+                    </template>
                 </article>`;
 }
 function certification({ issuer, title, details, href }, index) {
@@ -60,6 +98,8 @@ function renderLogo(tag, label) {
 
 const html = read('../index.html').replace(/<!-- projects:start -->[^]*?<!-- projects:end -->/,
     () => ['<!-- projects:start -->', ...projects.map(card), '<!-- projects:end -->'].join('\n'))
+    .replace(/<!-- experience:start -->[^]*?<!-- experience:end -->/,
+        () => ['<!-- experience:start -->', ...experiences.map(experience), '<!-- experience:end -->'].join('\n'))
     .replace(/<!-- certifications:start -->[^]*?<!-- certifications:end -->/,
         () => ['<!-- certifications:start -->', ...certifications.map(certification), '<!-- certifications:end -->'].join('\n'))
     .replace(/<img\b[^>]* data-logo="([^"]+)"[^>]*>/g, renderLogo);

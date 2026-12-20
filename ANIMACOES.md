@@ -1,5 +1,11 @@
 # Animações
 
+## Política de movimento atual
+
+A página parte com movimento ligado. O modo `prefers-reduced-motion: reduce` deixa tudo estático desde a primeira pintura. A cada navegação, se o carregamento ainda estiver pendente após 3 s, os efeitos param. O código também confere `PerformanceNavigationTiming.loadEventEnd` após o evento `load`. Os detalhes dos projetos e das experiências continuam disponíveis nos dois modos.
+
+A capa dos projetos mantém a proporção ao abrir a galeria, e as capturas que já existem são exibidas inteiras com `object-fit: contain`. O mesmo se aplica às capas nos detalhes. O teste dos três cenários está em `qa/motion.cjs`.
+
 ## Segunda rodada
 
 | Interação | Comportamento | Referência |
@@ -48,7 +54,7 @@ As demonstrações são referências visuais. A vitrine consultada não declara 
 
 O [motor](src/motion.js#L52) observa com limiar de 15% e margem inferior de -8%, registra a entrada e chama `unobserve`. Sem JavaScript ou com `off`, o texto fica em seu estado final, sem transições. Com o botão, a escolha fica no `localStorage` sob a chave `motion` e prevalece sobre a preferência inicial de movimento ou economia de dados. O leitor de tela recebe os percentuais finais, e a contagem reserva a largura desses valores.
 
-Com Playwright disponível, rode `node qa/motion.cjs` com o preview ativo para testar os dois modos. Acrescente `--record` para gravar os cinco vídeos.
+As cinco gravações abaixo registram a primeira rodada. O teste atual usa a política automática descrita no início.
 
 [Hero](evidencias/hero-desktop.webm) · [Rolagem desktop](evidencias/scroll-desktop.webm) · [Rolagem mobile](evidencias/scroll-mobile.webm) · [Hover](evidencias/hover-card.webm) · [Movimento desligado](evidencias/motion-off.webm)
 

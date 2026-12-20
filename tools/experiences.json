@@ -1,0 +1,103 @@
+[
+  {
+    "company": "RVInfo",
+    "position": "Desenvolvedor Web",
+    "period": "Abr/2026 – Atual",
+    "current": true,
+    "logo": "rvinfo-logo.webp",
+    "summary": [
+      "Presto suporte e manutenção a **mais de 60 sites ativos**.",
+      "Conduzi a entrega de **11 sites institucionais**.",
+      "Administro Ubuntu Server e automatizo backups.",
+      "Implemento SEO técnico e acompanho campanhas no Google Ads."
+    ],
+    "role": "Desenvolvo e mantenho sites, administro a infraestrutura e atendo clientes com foco em segurança, disponibilidade e LGPD.",
+    "deliveries": [
+      "Conduzi prototipação, design, desenvolvimento, hospedagem, domínio, banco de dados e manutenção dos sites.",
+      "Administro usuários, permissões, SSH e systemd no Ubuntu Server. Monitoro disco, CPU e logs, automatizo tarefas com Bash e cron e uso Docker e Nextcloud para centralizar armazenamento e backups.",
+      "Implemento metadados, headings, breadcrumbs e links internos. Acompanho Core Web Vitals, tráfego e campanhas no Google Ads com Search Console, GA4 e Microsoft Clarity.",
+      "Atendo clientes, treino equipes e resolvo problemas de operação dos sites."
+    ],
+    "results": [
+      "Presto suporte e manutenção a **mais de 60 sites ativos**.",
+      "Conduzi o ciclo completo de **11 sites institucionais**."
+    ],
+    "badges": ["WordPress", "Ubuntu Server", "Docker", "Nextcloud", "Google Ads"],
+    "technologies": ["HTML", "CSS", "JavaScript", "PHP", "WordPress", "MySQL", "Ubuntu Server", "Docker", "Nextcloud", "Bash"]
+  },
+  {
+    "company": "Labelt Instrumentação Ltda",
+    "position": "Estagiário de Digital Solutions & BI",
+    "period": "Jan/2026 – Abr/2026",
+    "logo": "logo.webp",
+    "summary": [
+      "Padronizei dados financeiros com SQL e Power Query.",
+      "Criei painéis de orçamento por centro de custo no Power BI.",
+      "Economizei **mais de 24 horas** em análises.",
+      "Apoiei o site institucional e treinei usuários e clientes."
+    ],
+    "role": "Apoiei a equipe financeira na preparação e análise de dados e dei suporte ao site institucional, aos usuários e aos clientes.",
+    "deliveries": [
+      "Fiz ETL com SQL e Power Query a partir de planilhas internas e bases financeiras. Padronizei os dados, criei KPIs e automatizei etapas da análise.",
+      "Modelei painéis interativos no Power BI com DAX para acompanhar o orçamento por centro de custo, comparar previsto e realizado e identificar desvios e tendências.",
+      "Apoiei o site institucional e prestei suporte e treinamento a usuários e clientes."
+    ],
+    "results": [
+      "Economizei **mais de 24 horas** em análises e ampliei a visibilidade dos gastos.",
+      "Entreguei à direção painéis que ela usava no planejamento financeiro."
+    ],
+    "badges": ["Power BI", "DAX", "Power Query", "SQL", "ETL"],
+    "technologies": ["Power BI", "DAX", "Power Query", "SQL", "ETL", "Excel avançado", "Modelagem de dados", "WordPress"]
+  },
+  {
+    "company": "RC Promoções e Marketing (RNPC)",
+    "position": "Analista de TI",
+    "period": "Jul/2025 – Jan/2026",
+    "logo": "rc.webp",
+    "summary": [
+      "Modelei painéis de desempenho das lojas no Power BI.",
+      "Reduzi em **50%** o tempo de manipulação manual.",
+      "Aumentei em **60%** a confiabilidade das informações.",
+      "Passei a gerar relatórios em **minutos, em vez de horas**."
+    ],
+    "counters": true,
+    "role": "Apoiei Comercial, RH e Operações com análise de dados, automação de relatórios e documentação de processos.",
+    "deliveries": [
+      "Tratei dados de Excel e CSV com Python, Pandas, NumPy e SQL. Modelei painéis no Power BI com DAX, georreferenciamento e KPIs de ticket médio, sazonalidade, desempenho das lojas e conversão.",
+      "Automatizei relatórios com Power Query, Excel avançado, VBA, macros e Python.",
+      "Organizei contratos e distratos e documentei processos e fluxos de ETL. Tive contato com ITSM, ServiceNow e Databricks no apoio à investigação de incidentes."
+    ],
+    "results": [
+      "Reduzi em **50%** o tempo de manipulação manual e aumentei em **60%** a confiabilidade das informações.",
+      "Passei a gerar relatórios em **minutos, em vez de horas**."
+    ],
+    "badges": ["Power BI", "DAX", "Power Query", "SQL", "Python", "Excel/VBA"],
+    "technologies": ["Power BI", "DAX", "Power Query", "SQL", "Python", "Excel/VBA", "ETL", "Georreferenciamento"]
+  },
+  {
+    "company": "Trabalhos Autônomos",
+    "position": "Desenvolvedor Web & Gestor de Tráfego Pago",
+    "period": "2026 – Atual",
+    "current": true,
+    "summary": [
+      "Desenvolvi o site da GBL Elétrica do zero. Nota **100 em SEO e Performance**.",
+      "Recriei o site da Febox Vidros. Nota **100 em SEO, Desempenho e Acessibilidade**.",
+      "Gerenciei campanhas de busca no Google Ads.",
+      "Na Febox, registrei **mais de 700 acessos em um único dia** e **dois leads em uma semana**, com **contrato médio de R$ 15 mil**."
+    ],
+    "role": "Desenvolvo sites sob medida e gerencio tráfego pago na busca para clientes.",
+    "deliveries": [
+      "Na GBL Elétrica, fiz design, codificação, hospedagem, domínio, manutenção, SEO, adequação à LGPD e backups. Continuei evoluindo o site conforme a demanda do cliente.",
+      "Na Febox Vidros, substituí um site WordPress lento por um site desenvolvido a código, com galeria filtrável e formulário integrado ao WhatsApp.",
+      "Gerenciei campanhas de busca com Google Ads."
+    ],
+    "results": [
+      "Na GBL Elétrica, obtive nota **100 em SEO e Performance**.",
+      "Na Febox Vidros, obtive nota **100 em SEO, Desempenho e Acessibilidade no mobile e desktop**.",
+      "Na Febox, registrei **mais de 700 acessos em um único dia** e **dois leads em uma semana**, com **contrato médio de R$ 15 mil**."
+    ],
+    "badges": ["HTML", "CSS", "JavaScript", "SEO técnico", "Google Ads"],
+    "technologies": ["HTML", "CSS", "JavaScript", "SEO técnico", "Core Web Vitals", "Google Ads", "Microsoft Clarity", "Hospedagem", "Domínio"],
+    "projects": ["GBL Elétrica", "Febox Vidros"]
+  }
+]

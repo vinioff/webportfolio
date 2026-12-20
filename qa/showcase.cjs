@@ -73,7 +73,7 @@ async function test(page, mobile) {
     await page.waitForFunction(() => Number(document.querySelector('.timeline').style.getPropertyValue('--timeline-progress')) < .45);
     assert.equal(await progress(), start);
 
-    await page.getByRole('button', { name: /Animações:/ }).click();
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('data-motion'), 'off');
     assert.equal(await cards.first().evaluate(el => getComputedStyle(el).position), 'relative');

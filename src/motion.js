@@ -1,14 +1,10 @@
 (() => {
     const root = document.documentElement;
-    const button = document.querySelector('.motion-toggle');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const reducedData = matchMedia('(prefers-reduced-data: reduce)');
-    const connection = navigator.connection;
     const entered = new WeakSet();
     const counters = new Map();
-    let choice;
+    let slowLoad = false;
     let observer;
-    try { choice = localStorage.getItem('motion'); } catch {}
 
     function count(target) {
         const output = target.firstElementChild;
@@ -32,11 +28,8 @@
     }
 
     function updateMotion() {
-        const usesMotion = choice === 'on' || (choice !== 'off'
-            && !reducedMotion.matches && !reducedData.matches && !connection?.saveData);
+        const usesMotion = !slowLoad && !reducedMotion.matches;
         root.dataset.motion = usesMotion ? 'on' : 'off';
-        button.setAttribute('aria-pressed', String(usesMotion));
-        button.textContent = usesMotion ? 'Animações: ligadas' : 'Animações: desligadas';
 
         if (!usesMotion) {
             observer?.disconnect();
@@ -65,14 +58,31 @@
         });
     }
 
-    button.addEventListener('click', () => {
-        choice = root.dataset.motion === 'on' ? 'off' : 'on';
-        try { localStorage.setItem('motion', choice); } catch {}
-        updateMotion();
-    });
+    const budget = 3000;
+    const loadEnd = () => performance.getEntriesByType('navigation')[0]?.loadEventEnd;
 
-    [reducedMotion, reducedData, connection].forEach(source =>
-        source?.addEventListener('change', updateMotion));
+    function markSlow() {
+        if (slowLoad) return;
+        slowLoad = true;
+        updateMotion();
+    }
+
+    const deadline = window.setTimeout(() => {
+        const elapsed = loadEnd();
+        if (!elapsed || elapsed > budget) markSlow();
+    }, Math.max(0, budget - performance.now()));
+
+    function finishLoad() {
+        window.clearTimeout(deadline);
+        // loadEventEnd is available after the load event handlers return.
+        setTimeout(() => {
+            if ((loadEnd() || performance.now()) > budget) markSlow();
+        }, 0);
+    }
+
+    if (document.readyState === 'complete') finishLoad();
+    else window.addEventListener('load', finishLoad, { once: true });
+
+    reducedMotion.addEventListener('change', updateMotion);
     updateMotion();
-    button.hidden = false;
 })();

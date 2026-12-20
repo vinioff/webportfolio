@@ -1,3 +1,5 @@
+import { createDetailDialog } from './detail-dialog.js';
+
 (() => {
     const root = document.documentElement;
     const header = document.querySelector('.site-header');
@@ -7,17 +9,12 @@
     const timeline = document.querySelector('.timeline');
     const milestones = [...timeline.querySelectorAll('.timeline-item')];
     const dialog = document.querySelector('#project-dialog');
-    const panel = dialog.querySelector('.project-dialog-panel');
-    const content = dialog.querySelector('.project-dialog-content');
-    const closeButton = dialog.querySelector('.project-dialog-close');
     const desktop = matchMedia('(min-width: 900px) and (min-height: 600px)');
     const pointer = matchMedia('(hover: hover) and (pointer: fine)');
     const motionEnabled = () => root.dataset.motion === 'on';
     const clamp = value => Math.min(1, Math.max(0, value));
     const visible = new Set();
     let frame;
-    let trigger;
-    let modalAnimation;
     let glowFrame;
     let glow;
 
@@ -142,23 +139,17 @@
             details.append(videoLabel, video, openVideo);
         }
 
-        dialog.querySelector('h2').textContent = card.querySelector('h3').textContent;
-        content.replaceChildren(media, details);
-        trigger = link;
-        dialog.showModal();
-        panel.scrollTop = 0;
-
-        if (motionEnabled() && origin.width > 0) {
-            const destination = media.getBoundingClientRect();
-            modalAnimation = panel.animate([
-                { transform: `translate(${origin.left - destination.left}px, ${Math.max(0, origin.top) - destination.top}px)
-                    scale(${origin.width / destination.width}, ${origin.height / destination.height})` },
-                { transform: 'none' },
-            ], { duration: 360, easing: 'cubic-bezier(.2,.7,.2,1)' });
-        }
+        openDetails({
+            heading: card.querySelector('h3').textContent,
+            trigger: link,
+            body: [media, details],
+            source: origin,
+            destination: media,
+        });
     }
 
-    if (typeof dialog.showModal === 'function') {
+    const openDetails = createDetailDialog(dialog, scheduleScroll);
+    if (openDetails) {
         for (const link of deck.querySelectorAll('[data-project-open]')) {
             link.setAttribute('aria-haspopup', 'dialog');
             link.setAttribute('aria-label', `Ver projeto: ${link.closest('.project-card').querySelector('h3').textContent}`);
@@ -171,27 +162,7 @@
             event.preventDefault();
             openProject(link);
         });
-        closeButton.addEventListener('click', () => dialog.close());
-        dialog.addEventListener('keydown', event => {
-            if (event.key !== 'Tab' || event.altKey || event.ctrlKey || event.metaKey) return;
-            const stops = [...dialog.querySelectorAll('button, a[href], summary, video[controls]')]
-                .filter(el => el.getClientRects().length && (!el.closest('details:not([open])') || el.matches('summary')));
-            const first = stops[0], last = stops.at(-1);
-            const boundary = event.shiftKey ? first : last;
-            if (document.activeElement !== boundary) return;
-            event.preventDefault();
-            (event.shiftKey ? last : first).focus();
-        });
-        dialog.addEventListener('close', () => {
-            modalAnimation?.cancel();
-            content.replaceChildren();
-            trigger?.focus({ preventScroll: true });
-            scheduleScroll();
-        });
     }
 
-    new MutationObserver(() => {
-        if (!motionEnabled()) modalAnimation?.cancel();
-        scheduleScroll();
-    }).observe(root, { attributes: true, attributeFilter: ['data-motion'] });
+    new MutationObserver(scheduleScroll).observe(root, { attributes: true, attributeFilter: ['data-motion'] });
 })();

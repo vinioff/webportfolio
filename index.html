@@ -16,19 +16,18 @@
     <title>Vinicius Vieira | Desenvolvedor Full-Stack &amp; BI</title>
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script>
-        const motionRoot = document.documentElement;
-        let savedMotion;
-        try { savedMotion = localStorage.getItem('motion'); } catch {}
-        const naturalMotion = !(matchMedia('(prefers-reduced-motion: reduce)').matches
-            || matchMedia('(prefers-reduced-data: reduce)').matches || navigator.connection?.saveData);
-        motionRoot.dataset.motion = savedMotion === 'on' || savedMotion === 'off'
-            ? savedMotion : naturalMotion ? 'on' : 'off';
-        motionRoot.classList.add('js');
-        if (motionRoot.dataset.motion === 'on') motionRoot.classList.add('motion-intro');
+        {
+            const root = document.documentElement;
+            const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            root.classList.add('js');
+            root.dataset.motion = reduced ? 'off' : 'on';
+            if (!reduced) root.classList.add('motion-intro');
+        }
     </script>
     <link rel="stylesheet" href="style.css">
     <script src="src/motion.js" defer></script>
-    <script src="src/showcase.js" defer></script>
+    <script type="module" src="src/showcase.js"></script>
+    <script type="module" src="src/experience.js"></script>
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -225,47 +224,84 @@
         <section class="section shell" id="experience" aria-labelledby="experience-title" tabindex="-1">
             <div class="section-heading"><h2 id="experience-title" data-enter="rise">Experiência<span>.</span></h2></div>
             <div class="experience-grid">
+<!-- experience:start -->
                 <article class="card experience-card" data-enter="rise" style="--i:0">
                     <header class="experience-header">
                         <img src="img/rvinfo-logo.webp" width="48" height="48" alt="" loading="lazy">
                         <div><p class="organization">RVInfo</p><h3>Desenvolvedor Web</h3></div>
                     </header>
-                    <p class="period period-current">Abril de 2026 – atual</p>
-                    <ul class="experience-points">
-                        <li>Desenvolvo e mantenho o site institucional e presto suporte a 60 sites ativos.</li>
-                        <li>Administro o servidor Linux (Ubuntu Server), o Docker, o Nextcloud, o banco de dados e os backups.</li>
-                        <li>Trabalho com SEO e tráfego pago e acompanho métricas de desempenho, com atenção à acessibilidade e à LGPD.</li>
-                    </ul>
-                    <ul class="tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>MySQL</li><li>SEO</li></ul>
+                    <p class="period period-current">Abr/2026 – Atual</p>
+                    <ul class="experience-points"><li>Presto suporte e manutenção a <strong>mais de 60 sites ativos</strong>.</li><li>Conduzi a entrega de <strong>11 sites institucionais</strong>.</li><li>Administro Ubuntu Server e automatizo backups.</li><li>Implemento SEO técnico e acompanho campanhas no Google Ads.</li></ul>
+                    <ul class="tags" aria-label="Tecnologias"><li>WordPress</li><li>Ubuntu Server</li><li>Docker</li><li>Nextcloud</li><li>Google Ads</li></ul>
+                    <button class="experience-action" type="button" aria-label="Ver experiência: Desenvolvedor Web — RVInfo" aria-haspopup="dialog" hidden>Ver experiência <span aria-hidden="true">↗</span></button>
+                    <template>
+                        <div class="detail-content">
+                            <p class="experience-meta">Desenvolvedor Web · Abr/2026 – Atual</p>
+                            <section><h3>Meu papel</h3><p>Desenvolvo e mantenho sites, administro a infraestrutura e atendo clientes com foco em segurança, disponibilidade e LGPD.</p></section>
+                            <section><h3>O que entreguei</h3><ul class="experience-points"><li>Conduzi prototipação, design, desenvolvimento, hospedagem, domínio, banco de dados e manutenção dos sites.</li><li>Administro usuários, permissões, SSH e systemd no Ubuntu Server. Monitoro disco, CPU e logs, automatizo tarefas com Bash e cron e uso Docker e Nextcloud para centralizar armazenamento e backups.</li><li>Implemento metadados, headings, breadcrumbs e links internos. Acompanho Core Web Vitals, tráfego e campanhas no Google Ads com Search Console, GA4 e Microsoft Clarity.</li><li>Atendo clientes, treino equipes e resolvo problemas de operação dos sites.</li></ul></section>
+                            <section><h3>Resultados</h3><ul class="experience-points"><li>Presto suporte e manutenção a <strong>mais de 60 sites ativos</strong>.</li><li>Conduzi o ciclo completo de <strong>11 sites institucionais</strong>.</li></ul></section>
+                            <section><h3>Tecnologias</h3><ul class="tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>WordPress</li><li>MySQL</li><li>Ubuntu Server</li><li>Docker</li><li>Nextcloud</li><li>Bash</li></ul></section>
+                        </div>
+                    </template>
                 </article>
-
                 <article class="card experience-card" data-enter="rise" style="--i:1">
                     <header class="experience-header">
                         <img src="img/logo.webp" width="48" height="48" alt="" loading="lazy">
-                        <div><p class="organization">Labelt</p><h3>Estagiário de Digital Solutions &amp; BI</h3></div>
+                        <div><p class="organization">Labelt Instrumentação Ltda</p><h3>Estagiário de Digital Solutions &amp; BI</h3></div>
                     </header>
-                    <p class="period">Janeiro – abril de 2026</p>
-                    <ul class="experience-points">
-                        <li>Desenvolvi e mantive o site institucional.</li>
-                        <li>Criei dashboards no Power BI com DAX e Power Query, além de painéis no Tableau e no Looker Studio.</li>
-                        <li>Preparei dados com ETL e SQL e analisei KPIs para diferentes equipes. O trabalho gerou uma economia de mais de 24 horas.</li>
-                    </ul>
-                    <ul class="tags" aria-label="Tecnologias"><li>Power BI</li><li>Tableau</li><li>Looker Studio</li><li>Python</li><li>Power Query</li></ul>
+                    <p class="period">Jan/2026 – Abr/2026</p>
+                    <ul class="experience-points"><li>Padronizei dados financeiros com SQL e Power Query.</li><li>Criei painéis de orçamento por centro de custo no Power BI.</li><li>Economizei <strong>mais de 24 horas</strong> em análises.</li><li>Apoiei o site institucional e treinei usuários e clientes.</li></ul>
+                    <ul class="tags" aria-label="Tecnologias"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>SQL</li><li>ETL</li></ul>
+                    <button class="experience-action" type="button" aria-label="Ver experiência: Estagiário de Digital Solutions &amp; BI — Labelt Instrumentação Ltda" aria-haspopup="dialog" hidden>Ver experiência <span aria-hidden="true">↗</span></button>
+                    <template>
+                        <div class="detail-content">
+                            <p class="experience-meta">Estagiário de Digital Solutions &amp; BI · Jan/2026 – Abr/2026</p>
+                            <section><h3>Meu papel</h3><p>Apoiei a equipe financeira na preparação e análise de dados e dei suporte ao site institucional, aos usuários e aos clientes.</p></section>
+                            <section><h3>O que entreguei</h3><ul class="experience-points"><li>Fiz ETL com SQL e Power Query a partir de planilhas internas e bases financeiras. Padronizei os dados, criei KPIs e automatizei etapas da análise.</li><li>Modelei painéis interativos no Power BI com DAX para acompanhar o orçamento por centro de custo, comparar previsto e realizado e identificar desvios e tendências.</li><li>Apoiei o site institucional e prestei suporte e treinamento a usuários e clientes.</li></ul></section>
+                            <section><h3>Resultados</h3><ul class="experience-points"><li>Economizei <strong>mais de 24 horas</strong> em análises e ampliei a visibilidade dos gastos.</li><li>Entreguei à direção painéis que ela usava no planejamento financeiro.</li></ul></section>
+                            <section><h3>Tecnologias</h3><ul class="tags" aria-label="Tecnologias"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>SQL</li><li>ETL</li><li>Excel avançado</li><li>Modelagem de dados</li><li>WordPress</li></ul></section>
+                        </div>
+                    </template>
                 </article>
-
                 <article class="card experience-card" data-enter="rise" style="--i:2">
                     <header class="experience-header">
                         <img src="img/rc.webp" width="48" height="48" alt="" loading="lazy">
-                        <div><p class="organization">RC Promoções (RNPC)</p><h3>Analista de TI</h3></div>
+                        <div><p class="organization">RC Promoções e Marketing (RNPC)</p><h3>Analista de TI</h3></div>
                     </header>
-                    <p class="period">Julho de 2025 – janeiro de 2026</p>
-                    <ul class="experience-points">
-                        <li>Tratei dados de Excel e CSV com Python (Pandas) e SQL e criei dashboards de desempenho de lojas em São Paulo.</li>
-                        <li>Automatizei rotinas no Excel e Power Query, reduzindo em <strong><span class="sr-only">50%</span><span class="motion-count" data-enter="count" data-count="50" aria-hidden="true"><span>50%</span></span></strong> o tempo de manipulação manual.</li>
-                        <li>Melhorei a confiabilidade dos dados em <strong>mais de <span class="sr-only">60%</span><span class="motion-count" data-enter="count" data-count="60" aria-hidden="true"><span>60%</span></span></strong>.</li>
-                    </ul>
-                    <ul class="tags" aria-label="Tecnologias e práticas"><li>Power BI</li><li>Excel</li><li>Power Query</li><li>ETL</li><li>KPIs</li></ul>
+                    <p class="period">Jul/2025 – Jan/2026</p>
+                    <ul class="experience-points"><li>Modelei painéis de desempenho das lojas no Power BI.</li><li>Reduzi em <strong><span class="sr-only">50%</span><span class="motion-count" data-enter="count" data-count="50" aria-hidden="true"><span>50%</span></span></strong> o tempo de manipulação manual.</li><li>Aumentei em <strong><span class="sr-only">60%</span><span class="motion-count" data-enter="count" data-count="60" aria-hidden="true"><span>60%</span></span></strong> a confiabilidade das informações.</li><li>Passei a gerar relatórios em <strong>minutos, em vez de horas</strong>.</li></ul>
+                    <ul class="tags" aria-label="Tecnologias"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>SQL</li><li>Python</li><li>Excel/VBA</li></ul>
+                    <button class="experience-action" type="button" aria-label="Ver experiência: Analista de TI — RC Promoções e Marketing (RNPC)" aria-haspopup="dialog" hidden>Ver experiência <span aria-hidden="true">↗</span></button>
+                    <template>
+                        <div class="detail-content">
+                            <p class="experience-meta">Analista de TI · Jul/2025 – Jan/2026</p>
+                            <section><h3>Meu papel</h3><p>Apoiei Comercial, RH e Operações com análise de dados, automação de relatórios e documentação de processos.</p></section>
+                            <section><h3>O que entreguei</h3><ul class="experience-points"><li>Tratei dados de Excel e CSV com Python, Pandas, NumPy e SQL. Modelei painéis no Power BI com DAX, georreferenciamento e KPIs de ticket médio, sazonalidade, desempenho das lojas e conversão.</li><li>Automatizei relatórios com Power Query, Excel avançado, VBA, macros e Python.</li><li>Organizei contratos e distratos e documentei processos e fluxos de ETL. Tive contato com ITSM, ServiceNow e Databricks no apoio à investigação de incidentes.</li></ul></section>
+                            <section><h3>Resultados</h3><ul class="experience-points"><li>Reduzi em <strong>50%</strong> o tempo de manipulação manual e aumentei em <strong>60%</strong> a confiabilidade das informações.</li><li>Passei a gerar relatórios em <strong>minutos, em vez de horas</strong>.</li></ul></section>
+                            <section><h3>Tecnologias</h3><ul class="tags" aria-label="Tecnologias"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>SQL</li><li>Python</li><li>Excel/VBA</li><li>ETL</li><li>Georreferenciamento</li></ul></section>
+                        </div>
+                    </template>
                 </article>
+                <article class="card experience-card" data-enter="rise" style="--i:3">
+                    <header class="experience-header experience-header-text">
+                        <div><p class="organization">Trabalhos Autônomos</p><h3>Desenvolvedor Web &amp; Gestor de Tráfego Pago</h3></div>
+                    </header>
+                    <p class="period period-current">2026 – Atual</p>
+                    <ul class="experience-points"><li>Desenvolvi o site da GBL Elétrica do zero. Nota <strong>100 em SEO e Performance</strong>.</li><li>Recriei o site da Febox Vidros. Nota <strong>100 em SEO, Desempenho e Acessibilidade</strong>.</li><li>Gerenciei campanhas de busca no Google Ads.</li><li>Na Febox, registrei <strong>mais de 700 acessos em um único dia</strong> e <strong>dois leads em uma semana</strong>, com <strong>contrato médio de R$ 15 mil</strong>.</li></ul>
+                    <ul class="tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SEO técnico</li><li>Google Ads</li></ul>
+                    <button class="experience-action" type="button" aria-label="Ver experiência: Desenvolvedor Web &amp; Gestor de Tráfego Pago — Trabalhos Autônomos" aria-haspopup="dialog" hidden>Ver experiência <span aria-hidden="true">↗</span></button>
+                    <template>
+                        <div class="detail-content">
+                            <p class="experience-meta">Desenvolvedor Web &amp; Gestor de Tráfego Pago · 2026 – Atual</p>
+                            <section><h3>Meu papel</h3><p>Desenvolvo sites sob medida e gerencio tráfego pago na busca para clientes.</p></section>
+                            <section><h3>O que entreguei</h3><ul class="experience-points"><li>Na GBL Elétrica, fiz design, codificação, hospedagem, domínio, manutenção, SEO, adequação à LGPD e backups. Continuei evoluindo o site conforme a demanda do cliente.</li><li>Na Febox Vidros, substituí um site WordPress lento por um site desenvolvido a código, com galeria filtrável e formulário integrado ao WhatsApp.</li><li>Gerenciei campanhas de busca com Google Ads.</li></ul></section>
+                            <section><h3>Resultados</h3><ul class="experience-points"><li>Na GBL Elétrica, obtive nota <strong>100 em SEO e Performance</strong>.</li><li>Na Febox Vidros, obtive nota <strong>100 em SEO, Desempenho e Acessibilidade no mobile e desktop</strong>.</li><li>Na Febox, registrei <strong>mais de 700 acessos em um único dia</strong> e <strong>dois leads em uma semana</strong>, com <strong>contrato médio de R$ 15 mil</strong>.</li></ul></section>
+                            <section><h3>Tecnologias</h3><ul class="tags" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SEO técnico</li><li>Core Web Vitals</li><li>Google Ads</li><li>Microsoft Clarity</li><li>Hospedagem</li><li>Domínio</li></ul></section>
+                            <div class="experience-links"><a class="gallery-animation" href="https://gbl-app.com.br/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">GBL Elétrica <span aria-hidden="true">↗</span></a><a class="gallery-animation" href="https://feboxsvidro.com.br/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Febox Vidros <span aria-hidden="true">↗</span></a></div>
+                        </div>
+                    </template>
+                </article>
+<!-- experience:end -->
             </div>
         </section>
 
@@ -343,7 +379,6 @@
                             <p class="timeline-date">Janeiro de 2025 – dezembro de 2026</p>
                             <h3>Análise e Desenvolvimento de Sistemas</h3>
                             <p class="institution"><img class="institution-logo" data-logo="SENAI" alt="" src="img/icon.png" width="444" height="113" loading="lazy">Ensino superior · SENAI Armando de Arruda Pereira</p>
-                            <p class="period">Em andamento</p>
                         </div>
                     </li>
                     <li class="timeline-item">
@@ -455,13 +490,23 @@
         </section>
     </main>
 
-    <dialog id="project-dialog" class="project-dialog" aria-labelledby="project-dialog-title">
-        <div class="project-dialog-panel">
-            <header class="project-dialog-header">
+    <dialog id="project-dialog" class="detail-dialog" aria-labelledby="project-dialog-title">
+        <div class="detail-panel project-dialog-panel">
+            <header class="detail-header">
                 <h2 id="project-dialog-title"></h2>
-                <button class="project-dialog-close icon-button" type="button" aria-label="Fechar projeto" autofocus>×</button>
+                <button class="detail-close icon-button" type="button" aria-label="Fechar projeto" autofocus>×</button>
             </header>
-            <div class="project-dialog-content"></div>
+            <div class="detail-body"></div>
+        </div>
+    </dialog>
+
+    <dialog id="experience-dialog" class="detail-dialog" aria-labelledby="experience-dialog-title">
+        <div class="detail-panel">
+            <header class="detail-header">
+                <h2 id="experience-dialog-title"></h2>
+                <button class="detail-close icon-button" type="button" aria-label="Fechar experiência" autofocus>×</button>
+            </header>
+            <div class="detail-body"></div>
         </div>
     </dialog>
 
@@ -469,7 +514,6 @@
         <div class="shell footer-inner">
             <p>© 2026 Vinicius Vieira</p>
             <div class="footer-links">
-                <button class="motion-toggle" type="button" aria-pressed="false" hidden>Animações: desligadas</button>
                 <a href="https://www.linkedin.com/in/vinicius-vieira-da-costa/" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer">LinkedIn</a>
                 <a href="https://github.com/vinioff" target="_blank" aria-describedby="new-tab" title="Abre em nova aba" rel="noopener noreferrer"><span class="social-label"><img class="skill-logo" data-logo="GitHub" alt="" src="src/assets/logos/github.svg" width="24" height="24" loading="lazy">GitHub</span></a>
                 <a href="mailto:viniciusvieiradacosta33@gmail.com">E-mail</a>
